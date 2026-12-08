@@ -6,10 +6,8 @@
     <variable name="IsPvP" type="number" constant="0" static="0" sid="10366" comment="">0</variable>
     <event-block sid="10067">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10065">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Play</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10065">
+          <param id="0" name="Object">Play</param>
         </condition>
       </conditions>
       <actions>
@@ -20,10 +18,8 @@
     </event-block>
     <event-block sid="10070">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10068">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Help</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10068">
+          <param id="0" name="Object">Help</param>
         </condition>
       </conditions>
       <actions>
@@ -37,13 +33,16 @@
         <condition id="-1" type="System" name="Every tick" sid="10071" />
       </conditions>
       <actions>
-        <action id="-16" type="Play" name="Set opacity" sid="10072">
-          <param id="0" name="Opacity">100</param>
-        </action>
-        <action id="-16" type="Help" name="Set opacity" sid="10073">
-          <param id="0" name="Opacity">100</param>
-        </action>
-      <action id="-16" type="PvP" name="Set opacity" sid="10372"><param id="0" name="Opacity">100</param></action></actions>
+        <action id="-5" type="Play" name="Set width" sid="10072"><param id="0" name="Width">286</param></action>
+        <action id="-6" type="Play" name="Set height" sid="40230"><param id="0" name="Height">86</param></action>
+        <action id="-5" type="PvP" name="Set width" sid="10372"><param id="0" name="Width">266</param></action>
+        <action id="-6" type="PvP" name="Set height" sid="40231"><param id="0" name="Height">80</param></action>
+        <action id="-5" type="Help" name="Set width" sid="10073"><param id="0" name="Width">216</param></action>
+        <action id="-6" type="Help" name="Set height" sid="40232"><param id="0" name="Height">65</param></action>
+        <action id="-2" type="Logo" name="Set Y" sid="40233"><param id="0" name="Y">156 + sin(time*120)*4</param></action>
+        <action id="5" type="Cat" name="Set frame" sid="40234"><param id="0" name="Frame number">floor(time*10)%35=32 ? 2 : floor(time*2)%2</param></action>
+        <action id="5" type="Dog" name="Set frame" sid="40235"><param id="0" name="Frame number">floor(time*2)%3</param></action>
+      </actions>
     </event-block>
     <event-block sid="10077">
       <conditions>
@@ -52,9 +51,8 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-16" type="Play" name="Set opacity" sid="10076">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Play" name="Set width" sid="10076"><param id="0" name="Width">300</param></action>
+        <action id="-6" type="Play" name="Set height" sid="40236"><param id="0" name="Height">90</param></action>
       </actions>
     </event-block>
     <event-block sid="10080">
@@ -64,12 +62,11 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-16" type="Help" name="Set opacity" sid="10079">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Help" name="Set width" sid="10079"><param id="0" name="Width">228</param></action>
+        <action id="-6" type="Help" name="Set height" sid="40237"><param id="0" name="Height">69</param></action>
       </actions>
     </event-block>
-  <event-block sid="10368"><conditions><condition id="6" type="Mouse" name="On object clicked" sid="10369"><param id="0" name="Mouse button">0</param><param id="1" name="Click type">0</param><param id="2" name="Object clicked">PvP</param></condition></conditions><actions><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
-  <event-block sid="10373"><conditions><condition id="7" type="Mouse" name="Cursor is over object" sid="10374"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-16" type="PvP" name="Set opacity" sid="10375"><param id="0" name="Opacity">86</param></action></actions></event-block>
+  <event-block sid="10368"><conditions><condition id="3" type="Touch" name="On touched object" sid="10369"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
+  <event-block sid="10373"><conditions><condition id="7" type="Mouse" name="Cursor is over object" sid="10374"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-5" type="PvP" name="Set width" sid="10375"><param id="0" name="Width">280</param></action><action id="-6" type="PvP" name="Set height" sid="40238"><param id="0" name="Height">84</param></action></actions></event-block>
   </events>
 </c2eventsheet>

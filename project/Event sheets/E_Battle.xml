@@ -94,7 +94,17 @@
                 <action id="-13" name="Set time scale" sid="10473" type="System">
                     <param id="0" name="Time scale">1</param>
                 </action>
-            <action id="-4" name="Set layer visible" sid="50017" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action></actions>
+            <action id="-4" name="Set layer visible" sid="50017" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action>
+            <action id="5" name="Set web font" sid="40260" type="CatText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40261" type="DogText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40262" type="WindText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40263" type="TurnText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40264" type="AngleText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40265" type="PowerText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40266" type="Caption"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40267" type="ResultText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40268" type="ResultSubtitle"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="5" name="Set web font" sid="40269" type="PauseText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action></actions>
             <sub-events>
                 <event-block sid="40101">
                     <conditions>
@@ -137,6 +147,7 @@
                 <condition id="7" inverted="1" name="Cursor is over object" sid="40105" type="Mouse">
                     <param id="0" name="Object">PauseBtn</param>
                 </condition>
+                <condition id="2" inverted="1" name="Is in touch" sid="40409" type="Touch" />
             </conditions>
             <actions>
                 <action id="-9" name="Set value" sid="10157" type="System">
@@ -162,16 +173,13 @@
         </event-block>
         <event-block sid="10165">
             <conditions>
-                <condition id="0" name="On click" sid="10162" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                </condition>
+                <condition id="0" name="On any touch start" sid="10162" type="Touch" />
                 <condition id="-8" name="Compare two values" sid="10475" type="System">
                     <param id="0" name="First value">Paused</param>
                     <param id="1" name="Comparison">0</param>
                     <param id="2" name="Second value">0</param>
                 </condition>
-                <condition id="7" inverted="1" name="Cursor is over object" sid="40106" type="Mouse">
+                <condition id="4" inverted="1" name="Is touching object" sid="40106" type="Touch">
                     <param id="0" name="Object">PauseBtn</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10161" type="System">
@@ -181,6 +189,17 @@
                 </condition>
             </conditions>
             <actions>
+                <action id="-9" name="Set value" sid="40401" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">clamp(angle(0,0,max(1,Side*(Touch.X-(640-Side*370))),max(0,520-Touch.Y)),15,85)</param>
+                </action>
+                <action id="-3" name="Set position" sid="40402" type="Aim">
+                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
+                    <param id="1" name="Y">520-36*sin(Elevation)</param>
+                </action>
+                <action id="-8" name="Set angle" sid="40403" type="Aim">
+                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
+                </action>
                 <action id="-9" name="Set value" sid="10163" type="System">
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
@@ -188,6 +207,37 @@
                 <action id="-9" name="Set value" sid="10164" type="System">
                     <param id="0" name="Variable">Phase</param>
                     <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="40410">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="40411" type="System">
+                    <param id="0" name="First value">Paused</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40412" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+                <condition id="2" name="Is in touch" sid="40413" type="Touch" />
+                <condition id="4" inverted="1" name="Is touching object" sid="40414" type="Touch">
+                    <param id="0" name="Object">PauseBtn</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="40415" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">clamp(angle(0,0,max(1,Side*(Touch.X-(640-Side*370))),max(0,520-Touch.Y)),15,85)</param>
+                </action>
+                <action id="-3" name="Set position" sid="40416" type="Aim">
+                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
+                    <param id="1" name="Y">520-36*sin(Elevation)</param>
+                </action>
+                <action id="-8" name="Set angle" sid="40417" type="Aim">
+                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
                 </action>
             </actions>
         </event-block>
@@ -213,9 +263,7 @@
                     <param id="1" name="Comparison">0</param>
                     <param id="2" name="Second value">0</param>
                 </condition>
-                <condition id="3" name="On button released" sid="10170" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                </condition>
+                <condition id="1" name="On any touch end" sid="10170" type="Touch" />
                 <condition id="-8" name="Compare two values" sid="10169" type="System">
                     <param id="0" name="First value">Phase</param>
                     <param id="1" name="Comparison">0</param>
@@ -818,7 +866,7 @@
                     <param id="2" name="Tag (optional)">""</param>
                 </action>
             <action id="0" name="Set text" sid="50016" type="ResultSubtitle"><param id="0" name="Text">max(CatWins,DogWins)&gt;=2 ? "Start a new series?" : "Ready for the next round?"</param></action>
-            <action id="-16" name="Set opacity" sid="40225" type="Trophy"><param id="0" name="Opacity">IsPvP = 1 | (PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? 100 : 25</param></action></actions>
+            <action id="-16" name="Set opacity" sid="40225" type="Trophy"><param id="0" name="Opacity">IsPvP = 1 | (PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? 100 : 0</param></action></actions>
         </event-block>
         <event-block sid="10299">
             <conditions>
@@ -885,27 +933,25 @@
         </event-block>
         <event-block sid="10303">
             <conditions>
-                <condition id="6" name="On object clicked" sid="10301" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                    <param id="2" name="Object clicked">Again</param>
+                <condition id="3" name="On touched object" sid="10301" type="Touch">
+                    <param id="0" name="Object">Again</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10300" type="System">
-                    <param id="0" name="First value">Phase</param>
+                    <param id="0" name="First value">(Phase = 6 &amp; Again.UID = 59) | (Paused = 1 &amp; Again.UID = 95)</param>
                     <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Second value">6</param>
+                    <param id="2" name="Second value">1</param>
                 </condition>
             </conditions>
             <actions>
+                <action id="-9" name="Set value" sid="40301" type="System"><param id="0" name="Variable">Paused</param><param id="1" name="Value">0</param></action>
+                <action id="-13" name="Set time scale" sid="40302" type="System"><param id="0" name="Time scale">1</param></action>
                 <action id="-26" name="Restart layout" sid="10302" type="System" />
             </actions>
         </event-block>
         <event-block sid="10307">
             <conditions>
-                <condition id="6" name="On object clicked" sid="10305" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                    <param id="2" name="Object clicked">Home</param>
+                <condition id="3" name="On touched object" sid="10305" type="Touch">
+                    <param id="0" name="Object">Home</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10304" type="System">
                     <param id="0" name="First value">(Phase = 6 &amp; Home.UID = 60) | (Paused = 1 &amp; Home.UID = 68)</param>
@@ -926,41 +972,76 @@
             </conditions>
             <actions>
                 <action id="0" name="Set text" sid="10309" type="CatText">
-                    <param id="0" name="Text">"Cat   " &amp; CatHP &amp; " / 100"</param>
+                    <param id="0" name="Text">"Cat  " &amp; CatHP</param>
                 </action>
                 <action id="0" name="Set text" sid="10310" type="DogText">
-                    <param id="0" name="Text">"Dog   " &amp; DogHP &amp; " / 100"</param>
+                    <param id="0" name="Text">"Dog  " &amp; DogHP</param>
                 </action>
                 <action id="0" name="Set text" sid="10311" type="WindText">
-                    <param id="0" name="Text">WindForce = 0 ? "Wind: Calm" : (WindForce &lt; 0 ? (abs(WindForce)&gt;=72 ? "&lt;&lt;&lt; " : (abs(WindForce)&gt;=48 ? "&lt;&lt; " : "&lt; ")) &amp; abs(WindForce) : WindForce &amp; (WindForce&gt;=72 ? " &gt;&gt;&gt;" : (WindForce&gt;=48 ? " &gt;&gt;" : " &gt;")))</param>
+                    <param id="0" name="Text">WindForce = 0 ? "Calm" : (WindForce &lt; 0 ? (abs(WindForce)&gt;=72 ? "&lt;&lt;&lt; " : (abs(WindForce)&gt;=48 ? "&lt;&lt; " : "&lt; ")) &amp; abs(WindForce) : WindForce &amp; (WindForce&gt;=72 ? " &gt;&gt;&gt;" : (WindForce&gt;=48 ? " &gt;&gt;" : " &gt;")))</param>
                 </action>
                 <action id="0" name="Set text" sid="10312" type="TurnText">
-                    <param id="0" name="Text">Phase = 6 ? "Match over" : ((IsPvP = 1 ? (Side = 1 ? "Cat turn" : "Dog turn") : (Side = PlayerSide ? "Your turn" : "Rival turn")) &amp; "  (" &amp; CatWins &amp; "-" &amp; DogWins &amp; ")")</param>
+                    <param id="0" name="Text">Phase = 6 ? ("MATCH OVER  •  " &amp; CatWins &amp; "-" &amp; DogWins) : (Side = 1 ? ("&lt;&lt; " &amp; (IsPvP = 1 ? "CAT TURN" : (PlayerSide = 1 ? "YOUR TURN" : "RIVAL TURN")) &amp; "  •  " &amp; CatWins &amp; "-" &amp; DogWins) : (CatWins &amp; "-" &amp; DogWins &amp; "  •  " &amp; (IsPvP = 1 ? "DOG TURN" : (PlayerSide = -1 ? "YOUR TURN" : "RIVAL TURN")) &amp; " &gt;&gt;"))</param>
                 </action>
                 <action id="0" name="Set text" sid="10313" type="AngleText">
-                    <param id="0" name="Text">"Angle   " &amp; round(Elevation) &amp; "°"</param>
+                    <param id="0" name="Text">round(Elevation) &amp; "°"</param>
                 </action>
                 <action id="0" name="Set text" sid="10314" type="PowerText">
-                    <param id="0" name="Text">"Power   " &amp; round(ShotPower) &amp; "%"</param>
+                    <param id="0" name="Text">round(ShotPower) &amp; "%"</param>
                 </action>
                 <action id="-5" name="Set width" sid="10315" type="CatBar">
-                    <param id="0" name="Width">2*CatHP</param>
+                    <param id="0" name="Width">1.82*CatHP</param>
                 </action>
                 <action id="-5" name="Set width" sid="10316" type="DogBar">
-                    <param id="0" name="Width">2*DogHP</param>
+                    <param id="0" name="Width">1.82*DogHP</param>
+                </action>
+                <action id="-1" name="Set X" sid="40303" type="DogBar">
+                    <param id="0" name="X">1111-1.82*DogHP</param>
                 </action>
                 <action id="-5" name="Set width" sid="10317" type="PowerBar">
-                    <param id="0" name="Width">2*ShotPower</param>
+                    <param id="0" name="Width">2.14*ShotPower</param>
                 </action>
                 <action id="-5" name="Set width" sid="40221" type="WindIcon">
-                    <param id="0" name="Width">WindForce &lt; 0 ? -44 : 44</param>
+                    <param id="0" name="Width">WindForce &lt; 0 ? -42 : 42</param>
                 </action>
                 <action id="-16" name="Set opacity" sid="40222" type="WindIcon">
                     <param id="0" name="Opacity">WindForce = 0 ? 30 : 100</param>
                 </action>
-                <action id="-3" name="Set position" sid="40223" type="TurnPointer">
-                    <param id="0" name="X">Phase &lt;= 1 ? (Side = 1 ? 190 : 1090) : -400</param>
-                    <param id="1" name="Y">Phase &lt;= 1 ? 426 + sin(time*360)*6 : -400</param>
+                <action id="-16" name="Set opacity" sid="40304" type="HudPlate">
+                    <param id="0" name="Opacity">HudPlate.UID = 39 ? (Side = 1 | Phase = 6 ? 100 : 72) : (HudPlate.UID = 43 ? (Side = -1 | Phase = 6 ? 100 : 72) : 100)</param>
+                </action>
+                <action id="-5" name="Set width" sid="40305" type="HudPlate">
+                    <param id="0" name="Width">HudPlate.UID = 39 ? (Side = 1 ? 272 : 254) : (HudPlate.UID = 43 ? (Side = -1 ? 272 : 254) : (HudPlate.UID = 47 ? 316 : (HudPlate.UID = 96 ? 154 : 346)))</param>
+                </action>
+                <action id="-6" name="Set height" sid="40306" type="HudPlate">
+                    <param id="0" name="Height">HudPlate.UID = 39 ? (Side = 1 ? 82 : 74) : (HudPlate.UID = 43 ? (Side = -1 ? 82 : 74) : (HudPlate.UID = 47 ? 84 : 54))</param>
+                </action>
+                <action id="-5" name="Set width" sid="40307" type="CatEmblem">
+                    <param id="0" name="Width">Side = 1 ? 76 : 64</param>
+                </action>
+                <action id="-6" name="Set height" sid="40308" type="CatEmblem">
+                    <param id="0" name="Height">Side = 1 ? 59 : 50</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="40309" type="CatEmblem">
+                    <param id="0" name="Opacity">Side = 1 | Phase = 6 ? 100 : 72</param>
+                </action>
+                <action id="-5" name="Set width" sid="40310" type="DogEmblem">
+                    <param id="0" name="Width">Side = -1 ? 72 : 60</param>
+                </action>
+                <action id="-6" name="Set height" sid="40311" type="DogEmblem">
+                    <param id="0" name="Height">Side = -1 ? 61 : 51</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="40312" type="DogEmblem">
+                    <param id="0" name="Opacity">Side = -1 | Phase = 6 ? 100 : 72</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="40313" type="CatText">
+                    <param id="0" name="Opacity">Side = 1 | Phase = 6 ? 100 : 72</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="40314" type="DogText">
+                    <param id="0" name="Opacity">Side = -1 | Phase = 6 ? 100 : 72</param>
+                </action>
+                <action id="5" name="Set frame" sid="40315" type="PauseBtn">
+                    <param id="0" name="Frame number">PauseBtn.UID = 61 ? Paused : 1</param>
                 </action>
             </actions>
         </event-block>
@@ -984,12 +1065,12 @@
                 <condition id="-1" name="Every tick" sid="10354" type="System" />
             </conditions>
             <actions>
-                <action id="-16" name="Set opacity" sid="10355" type="Again">
-                    <param id="0" name="Opacity">100</param>
-                </action>
-                <action id="-16" name="Set opacity" sid="10356" type="Home">
-                    <param id="0" name="Opacity">100</param>
-                </action>
+                <action id="-5" name="Set width" sid="10355" type="Again"><param id="0" name="Width">Again.UID = 59 ? 132 : 114</param></action>
+                <action id="-6" name="Set height" sid="40316" type="Again"><param id="0" name="Height">Again.UID = 59 ? 83 : 72</param></action>
+                <action id="-5" name="Set width" sid="10356" type="Home"><param id="0" name="Width">Home.UID = 60 ? 132 : 114</param></action>
+                <action id="-6" name="Set height" sid="40317" type="Home"><param id="0" name="Height">Home.UID = 60 ? 82 : 72</param></action>
+                <action id="-5" name="Set width" sid="40318" type="PauseBtn"><param id="0" name="Width">PauseBtn.UID = 61 ? 52 : 72</param></action>
+                <action id="-6" name="Set height" sid="40319" type="PauseBtn"><param id="0" name="Height">PauseBtn.UID = 61 ? 52 : 72</param></action>
             </actions>
         </event-block>
         <event-block sid="10360">
@@ -999,9 +1080,8 @@
                 </condition>
             </conditions>
             <actions>
-                <action id="-16" name="Set opacity" sid="10359" type="Again">
-                    <param id="0" name="Opacity">86</param>
-                </action>
+                <action id="-5" name="Set width" sid="10359" type="Again"><param id="0" name="Width">Again.UID = 59 ? 140 : 121</param></action>
+                <action id="-6" name="Set height" sid="40320" type="Again"><param id="0" name="Height">Again.UID = 59 ? 88 : 76</param></action>
             </actions>
         </event-block>
         <event-block sid="10363">
@@ -1011,9 +1091,19 @@
                 </condition>
             </conditions>
             <actions>
-                <action id="-16" name="Set opacity" sid="10362" type="Home">
-                    <param id="0" name="Opacity">86</param>
-                </action>
+                <action id="-5" name="Set width" sid="10362" type="Home"><param id="0" name="Width">Home.UID = 60 ? 140 : 121</param></action>
+                <action id="-6" name="Set height" sid="40321" type="Home"><param id="0" name="Height">Home.UID = 60 ? 87 : 76</param></action>
+            </actions>
+        </event-block>
+        <event-block sid="40322">
+            <conditions>
+                <condition id="7" name="Cursor is over object" sid="40323" type="Mouse">
+                    <param id="0" name="Object">PauseBtn</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-5" name="Set width" sid="40324" type="PauseBtn"><param id="0" name="Width">PauseBtn.UID = 61 ? 56 : 77</param></action>
+                <action id="-6" name="Set height" sid="40325" type="PauseBtn"><param id="0" name="Height">PauseBtn.UID = 61 ? 56 : 77</param></action>
             </actions>
         </event-block>
         <variable constant="0" name="NearAt" sid="40001" static="0" type="number">-10</variable>
@@ -1234,10 +1324,8 @@
         </event-block>
   <event-block sid="10483">
             <conditions>
-                <condition id="6" name="On object clicked" sid="10484" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                    <param id="2" name="Object clicked">PauseBtn</param>
+                <condition id="3" name="On touched object" sid="10484" type="Touch">
+                    <param id="0" name="Object">PauseBtn</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10485" type="System">
                     <param id="0" name="First value">Phase</param>
@@ -1263,15 +1351,18 @@
         </event-block>
   <event-block sid="10442">
             <conditions>
-                <condition id="6" name="On object clicked" sid="10443" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                    <param id="2" name="Object clicked">PauseBtn</param>
+                <condition id="3" name="On touched object" sid="10443" type="Touch">
+                    <param id="0" name="Object">PauseBtn</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10445" type="System">
                     <param id="0" name="First value">Phase</param>
                     <param id="1" name="Comparison">3</param>
                     <param id="2" name="Second value">5</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40326" type="System">
+                    <param id="0" name="First value">(Paused = 0 &amp; PauseBtn.UID = 61) | Paused = 1</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
                 </condition>
             </conditions>
             <actions>
@@ -1282,13 +1373,10 @@
                 <action id="-13" name="Set time scale" sid="10447" type="System">
                     <param id="0" name="Time scale">1-Paused</param>
                 </action>
-                <action id="5" name="Set frame" sid="10448" type="PauseBtn">
-                    <param id="0" name="Frame number">Paused</param>
-                </action>
                 <action id="0" name="Set text" sid="10449" type="PauseText">
-                    <param id="0" name="Text">Paused = 1 ? "Press Esc or Play button to resume" : ""</param>
+                    <param id="0" name="Text">Paused = 1 ? "Game paused" : ""</param>
                 </action>
-                            </actions>
+            </actions>
         </event-block>
   <event-block sid="10489">
             <conditions>
@@ -1336,11 +1424,8 @@
                 <action id="-13" name="Set time scale" sid="10462" type="System">
                     <param id="0" name="Time scale">1-Paused</param>
                 </action>
-                <action id="5" name="Set frame" sid="10463" type="PauseBtn">
-                    <param id="0" name="Frame number">Paused</param>
-                </action>
                 <action id="0" name="Set text" sid="10464" type="PauseText">
-                    <param id="0" name="Text">Paused = 1 ? "Press Esc or Play button to resume" : ""</param>
+                    <param id="0" name="Text">Paused = 1 ? "Game paused" : ""</param>
                 </action>
                             </actions>
         </event-block>
@@ -1349,10 +1434,10 @@
                     <param id="1" name="Comparison">0</param>
                     <param id="2" name="Second value">0</param>
                 </condition>
-            </conditions><actions><action id="-4" name="Set layer visible" sid="50020" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action></actions></event-block><event-block sid="50021"><conditions><condition id="-8" name="Compare two values" sid="50022" type="System">
+            </conditions><actions><action id="-4" name="Set layer visible" sid="50020" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action><action id="-3" name="Set position" sid="40327" type="PauseBtn"><param id="0" name="X">PauseBtn.UID = 94 ? -400 : 1238</param><param id="1" name="Y">PauseBtn.UID = 94 ? -400 : 54</param></action></actions></event-block><event-block sid="50021"><conditions><condition id="-8" name="Compare two values" sid="50022" type="System">
                     <param id="0" name="First value">Paused</param>
                     <param id="1" name="Comparison">0</param>
                     <param id="2" name="Second value">1</param>
                 </condition>
-            </conditions><actions><action id="-4" name="Set layer visible" sid="50023" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">1</param></action></actions></event-block></events>
+            </conditions><actions><action id="-4" name="Set layer visible" sid="50023" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">1</param></action><action id="-3" name="Set position" sid="40328" type="PauseBtn"><param id="0" name="X">PauseBtn.UID = 94 ? 498 : 1238</param><param id="1" name="Y">PauseBtn.UID = 94 ? 412 : 54</param></action></actions></event-block></events>
 </c2eventsheet>

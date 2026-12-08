@@ -2,12 +2,21 @@
 <c2eventsheet>
   <name>E_HowToPlay</name>
   <events>
+    <event-block sid="40240">
+      <conditions>
+        <condition id="-2" type="System" name="On start of layout" sid="40241" />
+      </conditions>
+      <actions>
+        <action id="5" type="Caption" name="Set web font" sid="40242">
+          <param id="0" name="Family name">&quot;GameFont&quot;</param>
+          <param id="1" name="CSS URL">&quot;gamefont.css&quot;</param>
+        </action>
+      </actions>
+    </event-block>
     <event-block sid="10086">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10084">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Back</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10084">
+          <param id="0" name="Object">Back</param>
         </condition>
       </conditions>
       <actions>
@@ -16,55 +25,13 @@
         </action>
       </actions>
     </event-block>
-    <event-block sid="10089">
-      <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10087">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Play</param>
-        </condition>
-      </conditions>
-      <actions>
-        <action id="-9" type="System" name="Set value" sid="40110">
-          <param id="0" name="Variable">IsPvP</param>
-          <param id="1" name="Value">0</param>
-        </action>
-        <action id="-9" type="System" name="Set value" sid="40111">
-          <param id="0" name="Variable">CatWins</param>
-          <param id="1" name="Value">0</param>
-        </action>
-        <action id="-9" type="System" name="Set value" sid="40112">
-          <param id="0" name="Variable">DogWins</param>
-          <param id="1" name="Value">0</param>
-        </action>
-        <action id="-2" type="System" name="Go to layout" sid="10088">
-          <param id="0" name="Layout">L_CharacterSelect</param>
-        </action>
-      </actions>
-    </event-block>
     <event-block sid="10093">
       <conditions>
         <condition id="-1" type="System" name="Every tick" sid="10090" />
       </conditions>
       <actions>
-        <action id="-16" type="Play" name="Set opacity" sid="10091">
-          <param id="0" name="Opacity">100</param>
-        </action>
-        <action id="-16" type="Back" name="Set opacity" sid="10092">
-          <param id="0" name="Opacity">100</param>
-        </action>
-      </actions>
-    </event-block>
-    <event-block sid="10096">
-      <conditions>
-        <condition id="7" type="Mouse" name="Cursor is over object" sid="10094">
-          <param id="0" name="Object">Play</param>
-        </condition>
-      </conditions>
-      <actions>
-        <action id="-16" type="Play" name="Set opacity" sid="10095">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Back" name="Set width" sid="10092"><param id="0" name="Width">224</param></action>
+        <action id="-6" type="Back" name="Set height" sid="40244"><param id="0" name="Height">67</param></action>
       </actions>
     </event-block>
     <event-block sid="10099">
@@ -74,9 +41,8 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-16" type="Back" name="Set opacity" sid="10098">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Back" name="Set width" sid="10098"><param id="0" name="Width">236</param></action>
+        <action id="-6" type="Back" name="Set height" sid="40246"><param id="0" name="Height">71</param></action>
       </actions>
     </event-block>
   </events>

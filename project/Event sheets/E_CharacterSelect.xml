@@ -7,17 +7,19 @@
         <condition id="-2" type="System" name="On start of layout" sid="40131" />
       </conditions>
       <actions>
+        <action id="5" type="Caption" name="Set web font" sid="40250">
+          <param id="0" name="Family name">&quot;GameFont&quot;</param>
+          <param id="1" name="CSS URL">&quot;gamefont.css&quot;</param>
+        </action>
         <action id="0" type="Caption" name="Set text" sid="40132">
-          <param id="0" name="Text">Caption.Y &lt; 200 ? (IsPvP = 1 ? "Choose who goes first" : "Choose your character") : Caption.Text</param>
+          <param id="0" name="Text">Caption.Y &lt; 150 ? (IsPvP = 1 ? "WHO GOES FIRST?" : "CHOOSE YOUR FIGHTER") : Caption.Text</param>
         </action>
       </actions>
     </event-block>
     <event-block sid="10106">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10103">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Card</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10103">
+          <param id="0" name="Object">Card</param>
         </condition>
         <condition id="-8" type="System" name="Compare two values" sid="10104">
           <param id="0" name="First value">Card.X</param>
@@ -34,10 +36,8 @@
     </event-block>
     <event-block sid="10110">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10107">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Card</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10107">
+          <param id="0" name="Object">Card</param>
         </condition>
         <condition id="-8" type="System" name="Compare two values" sid="10108">
           <param id="0" name="First value">Card.X</param>
@@ -57,17 +57,22 @@
         <condition id="-1" type="System" name="Every tick" sid="10111" />
       </conditions>
       <actions>
-        <action id="0" type="PickText" name="Set text" sid="10112">
-          <param id="0" name="Text">IsPvP = 1 ? (PlayerSide = 1 ? "First turn: Cat (PvP)" : "First turn: Dog (PvP)") : (PlayerSide = 1 ? "Selected: Cat" : "Selected: Dog")</param>
-        </action>
-      <action id="5" name="Set frame" sid="40220" type="Card"><param id="0" name="Frame number">Card.X &lt; 640 ? (PlayerSide = 1 ? 1 : 0) : (PlayerSide = -1 ? 1 : 0)</param></action><action id="-16" name="Set opacity" sid="50026" type="Card"><param id="0" name="Opacity">Card.X &lt; 640 ? (PlayerSide = 1 ? 100 : 72) : (PlayerSide = -1 ? 100 : 72)</param></action><action id="5" name="Set frame" sid="50027" type="Cat"><param id="0" name="Frame number">PlayerSide = 1 ? 13 : 0</param></action><action id="-16" name="Set opacity" sid="50028" type="Cat"><param id="0" name="Opacity">PlayerSide = 1 ? 100 : 72</param></action><action id="5" name="Set frame" sid="50029" type="Dog"><param id="0" name="Frame number">PlayerSide = -1 ? 13 : 0</param></action><action id="-16" name="Set opacity" sid="50030" type="Dog"><param id="0" name="Opacity">PlayerSide = -1 ? 100 : 72</param></action></actions>
+        <action id="5" name="Set frame" sid="40220" type="Card"><param id="0" name="Frame number">Card.X &lt; 640 ? (PlayerSide = 1 ? 1 : 0) : (PlayerSide = -1 ? 1 : 0)</param></action>
+        <action id="-5" name="Set width" sid="50026" type="Card"><param id="0" name="Width">Card.X &lt; 640 ? (PlayerSide = 1 ? 316 : 284) : (PlayerSide = -1 ? 316 : 284)</param></action>
+        <action id="-6" name="Set height" sid="40252" type="Card"><param id="0" name="Height">Card.X &lt; 640 ? (PlayerSide = 1 ? 297 : 267) : (PlayerSide = -1 ? 297 : 267)</param></action>
+        <action id="-2" name="Set Y" sid="40253" type="Card"><param id="0" name="Y">Card.X &lt; 640 ? (PlayerSide = 1 ? 332 : 344) : (PlayerSide = -1 ? 332 : 344)</param></action>
+        <action id="5" name="Set frame" sid="50027" type="Cat"><param id="0" name="Frame number">PlayerSide = 1 ? 13 : (floor(time*10)%35=32 ? 2 : floor(time*2)%2)</param></action>
+        <action id="-2" name="Set Y" sid="50028" type="Cat"><param id="0" name="Y">PlayerSide = 1 ? 402 : 410</param></action>
+        <action id="-3" name="Set position" sid="40259" type="CatEmblem"><param id="0" name="X">PlayerSide = 1 ? 305 : 319</param><param id="1" name="Y">PlayerSide = 1 ? 236 : 258</param></action>
+        <action id="5" name="Set frame" sid="50029" type="Dog"><param id="0" name="Frame number">PlayerSide = -1 ? 13 : floor(time*2)%3</param></action>
+        <action id="-2" name="Set Y" sid="50030" type="Dog"><param id="0" name="Y">PlayerSide = -1 ? 402 : 410</param></action>
+        <action id="-3" name="Set position" sid="40270" type="DogEmblem"><param id="0" name="X">PlayerSide = -1 ? 755 : 769</param><param id="1" name="Y">PlayerSide = -1 ? 236 : 258</param></action>
+      </actions>
     </event-block>
     <event-block sid="10116">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10114">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Back</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10114">
+          <param id="0" name="Object">Back</param>
         </condition>
       </conditions>
       <actions>
@@ -78,10 +83,8 @@
     </event-block>
     <event-block sid="10119">
       <conditions>
-        <condition id="6" type="Mouse" name="On object clicked" sid="10117">
-          <param id="0" name="Mouse button">0</param>
-          <param id="1" name="Click type">0</param>
-          <param id="2" name="Object clicked">Start</param>
+        <condition id="3" type="Touch" name="On touched object" sid="10117">
+          <param id="0" name="Object">Start</param>
         </condition>
       </conditions>
       <actions>
@@ -95,12 +98,10 @@
         <condition id="-1" type="System" name="Every tick" sid="10120" />
       </conditions>
       <actions>
-        <action id="-16" type="Back" name="Set opacity" sid="10121">
-          <param id="0" name="Opacity">100</param>
-        </action>
-        <action id="-16" type="Start" name="Set opacity" sid="10122">
-          <param id="0" name="Opacity">100</param>
-        </action>
+        <action id="-5" type="Back" name="Set width" sid="10121"><param id="0" name="Width">234</param></action>
+        <action id="-6" type="Back" name="Set height" sid="40255"><param id="0" name="Height">70</param></action>
+        <action id="-5" type="Start" name="Set width" sid="10122"><param id="0" name="Width">234</param></action>
+        <action id="-6" type="Start" name="Set height" sid="40256"><param id="0" name="Height">71</param></action>
       </actions>
     </event-block>
     <event-block sid="10126">
@@ -110,9 +111,8 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-16" type="Back" name="Set opacity" sid="10125">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Back" name="Set width" sid="10125"><param id="0" name="Width">246</param></action>
+        <action id="-6" type="Back" name="Set height" sid="40257"><param id="0" name="Height">74</param></action>
       </actions>
     </event-block>
     <event-block sid="10129">
@@ -122,9 +122,8 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-16" type="Start" name="Set opacity" sid="10128">
-          <param id="0" name="Opacity">86</param>
-        </action>
+        <action id="-5" type="Start" name="Set width" sid="10128"><param id="0" name="Width">246</param></action>
+        <action id="-6" type="Start" name="Set height" sid="40258"><param id="0" name="Height">75</param></action>
       </actions>
     </event-block>
   </events>
