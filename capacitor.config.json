@@ -1,9 +1,0 @@
-{
-  "appId": "id.bonebattle.catvsdog",
-  "appName": "Cat vs Dog - Bone Battle",
-  "webDir": "www",
-  "android": {
-    "allowMixedContent": false,
-    "backgroundColor": "#000000"
-  }
-}
