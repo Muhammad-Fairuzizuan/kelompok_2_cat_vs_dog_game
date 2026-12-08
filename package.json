@@ -1,0 +1,26 @@
+{
+  "name": "kelompok-4-cat-vs-dog-game",
+  "version": "1.0.0",
+  "description": "Proyek game 2D artileri yang dibuat menggunakan **Construct 2 (r280)**.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muhammad-Fairuzizuan/kelompok-4---cat-vs-dog-game.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Muhammad-Fairuzizuan/kelompok-4---cat-vs-dog-game/issues"
+  },
+  "homepage": "https://github.com/Muhammad-Fairuzizuan/kelompok-4---cat-vs-dog-game#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  }
+}

@@ -793,6 +793,6 @@
             <file name="loading-logo.png" />
         </file-folder>
         <file name="gamefont.css" />
-        <file name="Fredoka-Bold.ttf" />
+        <file name="fredoka-bold.ttf" />
     </files-folder>
 </c2project>
