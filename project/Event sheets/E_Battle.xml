@@ -95,6 +95,27 @@
                     <param id="0" name="Time scale">1</param>
                 </action>
             </actions>
+            <sub-events>
+                <event-block sid="40101">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="40102" type="System">
+                            <param id="0" name="First value">max(CatWins,DogWins)</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Second value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="40103" type="System">
+                            <param id="0" name="Variable">CatWins</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="40104" type="System">
+                            <param id="0" name="Variable">DogWins</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
         <event-block sid="10160">
             <conditions>
@@ -112,6 +133,9 @@
                     <param id="0" name="First value">distance(Mouse.X,Mouse.Y,LastMX,LastMY)</param>
                     <param id="1" name="Comparison">4</param>
                     <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="7" inverted="1" name="Cursor is over object" sid="40105" type="Mouse">
+                    <param id="0" name="Object">PauseBtn</param>
                 </condition>
             </conditions>
             <actions>
@@ -138,14 +162,17 @@
         </event-block>
         <event-block sid="10165">
             <conditions>
+                <condition id="0" name="On click" sid="10162" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                </condition>
                 <condition id="-8" name="Compare two values" sid="10475" type="System">
                     <param id="0" name="First value">Paused</param>
                     <param id="1" name="Comparison">0</param>
                     <param id="2" name="Second value">0</param>
                 </condition>
-                <condition id="0" name="On click" sid="10162" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
+                <condition id="7" inverted="1" name="Cursor is over object" sid="40106" type="Mouse">
+                    <param id="0" name="Object">PauseBtn</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10161" type="System">
                     <param id="0" name="First value">Phase</param>
@@ -1247,7 +1274,7 @@
                     <param id="0" name="Frame number">Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10449" type="PauseText">
-                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Tekan Esc / klik tombol untuk lanjut&quot;:&quot;&quot;</param>
+                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Press Esc or click button to resume&quot;:&quot;&quot;</param>
                 </action>
                             </actions>
         </event-block>
@@ -1301,7 +1328,7 @@
                     <param id="0" name="Frame number">Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10464" type="PauseText">
-                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Tekan Esc / klik tombol untuk lanjut&quot;:&quot;&quot;</param>
+                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Press Esc or click button to resume&quot;:&quot;&quot;</param>
                 </action>
                             </actions>
         </event-block>

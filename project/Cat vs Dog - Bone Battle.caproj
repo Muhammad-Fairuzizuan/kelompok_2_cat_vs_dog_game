@@ -655,7 +655,7 @@
                 <roll-off-factor>1</roll-off-factor>
             </properties>
         </global-instance>
-        <global-instance type="Keyboard" uid="2" />
+        <global-instance type="Keyboard" uid="63" />
     </global-instances>
     <sounds-folder>
         <file name="Whoosh.ogg" />

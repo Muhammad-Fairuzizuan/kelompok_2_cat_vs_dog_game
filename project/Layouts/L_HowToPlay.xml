@@ -33,7 +33,7 @@
           <properties>
             <initial-visibility>Visible</initial-visibility>
             <initial-animation>Default</initial-animation>
-            <initial-frame>0</initial-frame>
+            <initial-frame>1</initial-frame>
             <collisions>Enabled</collisions>
           </properties>
           <blend-mode>0</blend-mode>
@@ -46,7 +46,7 @@
             <height>720</height>
             <depth>0</depth>
             <hotspotX>0.5</hotspotX>
-            <hotspotY>0.5</hotspotY>
+            <hotspotY>0.500563681</hotspotY>
             <angle>0</angle>
             <opacity>1</opacity>
           </world>
