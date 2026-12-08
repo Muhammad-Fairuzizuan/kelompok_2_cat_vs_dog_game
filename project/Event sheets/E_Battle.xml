@@ -344,7 +344,7 @@
                     <param id="1" name="Value">0</param>
                 </action>
                 <action id="5" name="Set frame" sid="40012" type="Bone">
-                    <param id="0" name="Frame number">1</param>
+                    <param id="0" name="Frame number">0</param>
                 </action>
             </actions>
         </event-block>
