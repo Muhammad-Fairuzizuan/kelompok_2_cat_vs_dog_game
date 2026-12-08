@@ -20,6 +20,12 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40510">
+          <param id="0" name="Audio file">Click</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-7</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
         <action id="-2" type="System" name="Go to layout" sid="10085">
           <param id="0" name="Layout">L_MainMenu</param>
         </action>

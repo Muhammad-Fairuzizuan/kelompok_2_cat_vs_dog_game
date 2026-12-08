@@ -4,6 +4,36 @@
   <events>
     <variable name="PlayerSide" type="number" constant="0" static="0" sid="10064" comment="">1</variable>
     <variable name="IsPvP" type="number" constant="0" static="0" sid="10366" comment="">0</variable>
+    <event-block sid="40500">
+      <conditions>
+        <condition id="-2" type="System" name="On start of layout" sid="40501" />
+      </conditions>
+      <actions>
+        <action id="6" type="Audio" name="Stop" sid="40502">
+          <param id="0" name="Tag">&quot;battle_bgm&quot;</param>
+        </action>
+        <action id="6" type="Audio" name="Stop" sid="40503">
+          <param id="0" name="Tag">&quot;charge&quot;</param>
+        </action>
+      </actions>
+      <sub-events>
+        <event-block sid="40504">
+          <conditions>
+            <condition id="5" inverted="1" type="Audio" name="Is tag playing" sid="40505">
+              <param id="0" name="Tag">&quot;menu_bgm&quot;</param>
+            </condition>
+          </conditions>
+          <actions>
+            <action id="0" type="Audio" name="Play" sid="40506">
+              <param id="0" name="Audio file">MenuTheme</param>
+              <param id="2" name="Loop">1</param>
+              <param id="3" name="Volume">-13</param>
+              <param id="1" name="Tag (optional)">&quot;menu_bgm&quot;</param>
+            </action>
+          </actions>
+        </event-block>
+      </sub-events>
+    </event-block>
     <event-block sid="10067">
       <conditions>
         <condition id="3" type="Touch" name="On touched object" sid="10065">
@@ -11,7 +41,7 @@
         </condition>
       </conditions>
       <actions>
-        <action id="-9" type="System" name="Set value" sid="10367"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10380"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10381"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10066">
+        <action id="0" type="Audio" name="Play" sid="40507"><param id="0" name="Audio file">Click</param><param id="2" name="Loop">0</param><param id="3" name="Volume">-7</param><param id="1" name="Tag (optional)">&quot;&quot;</param></action><action id="-9" type="System" name="Set value" sid="10367"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10380"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10381"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10066">
           <param id="0" name="Layout">L_CharacterSelect</param>
         </action>
       </actions>
@@ -23,6 +53,7 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40508"><param id="0" name="Audio file">Click</param><param id="2" name="Loop">0</param><param id="3" name="Volume">-7</param><param id="1" name="Tag (optional)">&quot;&quot;</param></action>
         <action id="-2" type="System" name="Go to layout" sid="10069">
           <param id="0" name="Layout">L_HowToPlay</param>
         </action>
@@ -66,7 +97,7 @@
         <action id="-6" type="Help" name="Set height" sid="40237"><param id="0" name="Height">69</param></action>
       </actions>
     </event-block>
-  <event-block sid="10368"><conditions><condition id="3" type="Touch" name="On touched object" sid="10369"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
+  <event-block sid="10368"><conditions><condition id="3" type="Touch" name="On touched object" sid="10369"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="0" type="Audio" name="Play" sid="40509"><param id="0" name="Audio file">Click</param><param id="2" name="Loop">0</param><param id="3" name="Volume">-7</param><param id="1" name="Tag (optional)">&quot;&quot;</param></action><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
   <event-block sid="10373"><conditions><condition id="7" type="Mouse" name="Cursor is over object" sid="10374"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-5" type="PvP" name="Set width" sid="10375"><param id="0" name="Width">280</param></action><action id="-6" type="PvP" name="Set height" sid="40238"><param id="0" name="Height">84</param></action></actions></event-block>
   </events>
 </c2eventsheet>

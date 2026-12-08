@@ -762,8 +762,27 @@
         <file name="Pop.ogg" />
         <file name="Thud.ogg" />
         <file name="Cheer.ogg" />
+        <file name="Click.m4a" />
+        <file name="Click.ogg" />
+        <file name="Select.m4a" />
+        <file name="Select.ogg" />
+        <file name="PauseSfx.m4a" />
+        <file name="PauseSfx.ogg" />
+        <file name="Charge.m4a" />
+        <file name="Charge.ogg" />
+        <file name="CatHit.m4a" />
+        <file name="CatHit.ogg" />
+        <file name="DogHit.m4a" />
+        <file name="DogHit.ogg" />
+        <file name="Defeat.m4a" />
+        <file name="Defeat.ogg" />
     </sounds-folder>
-    <music-folder />
+    <music-folder>
+        <file name="MenuTheme.m4a" />
+        <file name="MenuTheme.ogg" />
+        <file name="BattleTheme.m4a" />
+        <file name="BattleTheme.ogg" />
+    </music-folder>
     <files-folder>
         <file-folder name="Icons">
             <file name="icon-16.png" />

@@ -28,6 +28,12 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40511">
+          <param id="0" name="Audio file">Select</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-6</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
         <action id="-9" type="System" name="Set value" sid="10105">
           <param id="0" name="Variable">PlayerSide</param>
           <param id="1" name="Value">1</param>
@@ -46,6 +52,12 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40512">
+          <param id="0" name="Audio file">Select</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-6</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
         <action id="-9" type="System" name="Set value" sid="10109">
           <param id="0" name="Variable">PlayerSide</param>
           <param id="1" name="Value">-1</param>
@@ -76,6 +88,12 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40513">
+          <param id="0" name="Audio file">Click</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-7</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
         <action id="-2" type="System" name="Go to layout" sid="10115">
           <param id="0" name="Layout">L_MainMenu</param>
         </action>
@@ -88,6 +106,15 @@
         </condition>
       </conditions>
       <actions>
+        <action id="0" type="Audio" name="Play" sid="40514">
+          <param id="0" name="Audio file">Click</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-7</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
+        <action id="6" type="Audio" name="Stop" sid="40515">
+          <param id="0" name="Tag">&quot;menu_bgm&quot;</param>
+        </action>
         <action id="-2" type="System" name="Go to layout" sid="10118">
           <param id="0" name="Layout">L_Battle</param>
         </action>
