@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c2layout>
+  <name>L_HowToPlay</name>
+  <sid>10081</sid>
+  <event-sheet>E_HowToPlay</event-sheet>
+  <size>
+    <width>1280</width>
+    <height>720</height>
+  </size>
+  <margins>
+    <horizontal>500</horizontal>
+    <vertical>500</vertical>
+  </margins>
+  <unbounded-scrolling>0</unbounded-scrolling>
+  <layers>
+    <layer name="Background" sid="10082">
+      <initially-visible>1</initially-visible>
+      <background-color>255,255,255</background-color>
+      <transparent>0</transparent>
+      <parallax>
+        <x>1</x>
+        <y>1</y>
+      </parallax>
+      <zoom-rate>1</zoom-rate>
+      <opacity>1</opacity>
+      <force-own-texture>0</force-own-texture>
+      <global>0</global>
+      <use-render-cells>0</use-render-cells>
+      <blend-mode>0</blend-mode>
+      <effect-fallback>0</effect-fallback>
+      <instances>
+        <instance type="Garden" uid="8">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Enabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>640</x>
+            <y>360</y>
+            <z>0</z>
+            <width>1280</width>
+            <height>720</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+      </instances>
+      <effects />
+    </layer>
+    <layer name="Guide" sid="10083">
+      <initially-visible>1</initially-visible>
+      <background-color>255,255,255</background-color>
+      <transparent>1</transparent>
+      <parallax>
+        <x>1</x>
+        <y>1</y>
+      </parallax>
+      <zoom-rate>1</zoom-rate>
+      <opacity>1</opacity>
+      <force-own-texture>0</force-own-texture>
+      <global>0</global>
+      <use-render-cells>0</use-render-cells>
+      <blend-mode>0</blend-mode>
+      <effect-fallback>0</effect-fallback>
+      <instances>
+        <instance type="Panel" uid="9">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Enabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>640</x>
+            <y>350</y>
+            <z>0</z>
+            <width>690</width>
+            <height>505</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="10">
+          <properties>
+            <text>How to Play</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-44,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>350</x>
+            <y>125</y>
+            <z>0</z>
+            <width>580</width>
+            <height>60</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="11">
+          <properties>
+            <text>1   Aim across the fence</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-28,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>336</x>
+            <y>200</y>
+            <z>0</z>
+            <width>608</width>
+            <height>35</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="12">
+          <properties>
+            <text>Move the mouse or use arrow keys to set the angle.</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-18,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>320</x>
+            <y>234</y>
+            <z>0</z>
+            <width>640</width>
+            <height>32</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="13">
+          <properties>
+            <text>2   Hold, then release</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-28,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>336</x>
+            <y>274</y>
+            <z>0</z>
+            <width>608</width>
+            <height>35</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="14">
+          <properties>
+            <text>Hold left click or Space to build power. Release to throw.</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-18,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>320</x>
+            <y>308</y>
+            <z>0</z>
+            <width>640</width>
+            <height>32</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="15">
+          <properties>
+            <text>3   Watch the wind</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-28,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>336</x>
+            <y>348</y>
+            <z>0</z>
+            <width>608</width>
+            <height>35</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="16">
+          <properties>
+            <text>The arrow shows which way your bone will drift.</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-18,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>320</x>
+            <y>382</y>
+            <z>0</z>
+            <width>640</width>
+            <height>32</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="17">
+          <properties>
+            <text>4   Land five hits</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-28,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>336</x>
+            <y>422</y>
+            <z>0</z>
+            <width>608</width>
+            <height>35</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Caption" uid="18">
+          <properties>
+            <text>Each hit costs 20 HP. Take turns until one rival reaches zero.</text>
+            <initial-visibility>Visible</initial-visibility>
+            <font>Trebuchet MS,-18,700,0</font>
+            <color>62,29,14</color>
+            <horizontal-alignment>Center</horizontal-alignment>
+            <vertical-alignment>Center</vertical-alignment>
+            <hotspot>Top-left</hotspot>
+            <wrapping>Word</wrapping>
+            <line-height>0</line-height>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>320</x>
+            <y>456</y>
+            <z>0</z>
+            <width>640</width>
+            <height>32</height>
+            <depth>0</depth>
+            <hotspotX>0</hotspotX>
+            <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Back" uid="19">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Enabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>507</x>
+            <y>553</y>
+            <z>0</z>
+            <width>240</width>
+            <height>64</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="Play" uid="20">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Enabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>773</x>
+            <y>553</y>
+            <z>0</z>
+            <width>240</width>
+            <height>64</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+      </instances>
+      <effects />
+    </layer>
+  </layers>
+  <nonworld-instances />
+  <effects />
+</c2layout>

@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c2eventsheet>
+  <name>E_CharacterSelect</name>
+  <events>
+    <event-block sid="10106">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10103">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Card</param>
+        </condition>
+        <condition id="-8" type="System" name="Compare two values" sid="10104">
+          <param id="0" name="First value">Card.X</param>
+          <param id="1" name="Comparison">2</param>
+          <param id="2" name="Second value">640</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-9" type="System" name="Set value" sid="10105">
+          <param id="0" name="Variable">PlayerSide</param>
+          <param id="1" name="Value">1</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10110">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10107">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Card</param>
+        </condition>
+        <condition id="-8" type="System" name="Compare two values" sid="10108">
+          <param id="0" name="First value">Card.X</param>
+          <param id="1" name="Comparison">4</param>
+          <param id="2" name="Second value">640</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-9" type="System" name="Set value" sid="10109">
+          <param id="0" name="Variable">PlayerSide</param>
+          <param id="1" name="Value">-1</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10113">
+      <conditions>
+        <condition id="-1" type="System" name="Every tick" sid="10111" />
+      </conditions>
+      <actions>
+        <action id="0" type="PickText" name="Set text" sid="10112">
+          <param id="0" name="Text">PlayerSide = 1 ? "Selected: Cat" : "Selected: Dog"</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10116">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10114">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Back</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-2" type="System" name="Go to layout" sid="10115">
+          <param id="0" name="Layout">L_MainMenu</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10119">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10117">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Start</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-2" type="System" name="Go to layout" sid="10118">
+          <param id="0" name="Layout">L_Battle</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10123">
+      <conditions>
+        <condition id="-1" type="System" name="Every tick" sid="10120" />
+      </conditions>
+      <actions>
+        <action id="-16" type="Back" name="Set opacity" sid="10121">
+          <param id="0" name="Opacity">100</param>
+        </action>
+        <action id="-16" type="Start" name="Set opacity" sid="10122">
+          <param id="0" name="Opacity">100</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10126">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10124">
+          <param id="0" name="Object">Back</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Back" name="Set opacity" sid="10125">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10129">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10127">
+          <param id="0" name="Object">Start</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Start" name="Set opacity" sid="10128">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+  </events>
+</c2eventsheet>

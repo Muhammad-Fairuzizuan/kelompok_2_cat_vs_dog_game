@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c2eventsheet>
+  <name>E_HowToPlay</name>
+  <events>
+    <event-block sid="10086">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10084">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Back</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-2" type="System" name="Go to layout" sid="10085">
+          <param id="0" name="Layout">L_MainMenu</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10089">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10087">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Play</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-2" type="System" name="Go to layout" sid="10088">
+          <param id="0" name="Layout">L_CharacterSelect</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10093">
+      <conditions>
+        <condition id="-1" type="System" name="Every tick" sid="10090" />
+      </conditions>
+      <actions>
+        <action id="-16" type="Play" name="Set opacity" sid="10091">
+          <param id="0" name="Opacity">100</param>
+        </action>
+        <action id="-16" type="Back" name="Set opacity" sid="10092">
+          <param id="0" name="Opacity">100</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10096">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10094">
+          <param id="0" name="Object">Play</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Play" name="Set opacity" sid="10095">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10099">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10097">
+          <param id="0" name="Object">Back</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Back" name="Set opacity" sid="10098">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+  </events>
+</c2eventsheet>

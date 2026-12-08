@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c2eventsheet>
+  <name>E_MainMenu</name>
+  <events>
+    <variable name="PlayerSide" type="number" constant="0" static="0" sid="10064" comment="">1</variable>
+    <variable name="IsPvP" type="number" constant="0" static="0" sid="10366" comment="">0</variable>
+    <event-block sid="10067">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10065">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Play</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-9" type="System" name="Set value" sid="10367"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10380"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10381"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10066">
+          <param id="0" name="Layout">L_CharacterSelect</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10070">
+      <conditions>
+        <condition id="6" type="Mouse" name="On object clicked" sid="10068">
+          <param id="0" name="Mouse button">0</param>
+          <param id="1" name="Click type">0</param>
+          <param id="2" name="Object clicked">Help</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-2" type="System" name="Go to layout" sid="10069">
+          <param id="0" name="Layout">L_HowToPlay</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10074">
+      <conditions>
+        <condition id="-1" type="System" name="Every tick" sid="10071" />
+      </conditions>
+      <actions>
+        <action id="-16" type="Play" name="Set opacity" sid="10072">
+          <param id="0" name="Opacity">100</param>
+        </action>
+        <action id="-16" type="Help" name="Set opacity" sid="10073">
+          <param id="0" name="Opacity">100</param>
+        </action>
+      <action id="-16" type="PvP" name="Set opacity" sid="10372"><param id="0" name="Opacity">100</param></action></actions>
+    </event-block>
+    <event-block sid="10077">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10075">
+          <param id="0" name="Object">Play</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Play" name="Set opacity" sid="10076">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+    <event-block sid="10080">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="10078">
+          <param id="0" name="Object">Help</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-16" type="Help" name="Set opacity" sid="10079">
+          <param id="0" name="Opacity">86</param>
+        </action>
+      </actions>
+    </event-block>
+  <event-block sid="10368"><conditions><condition id="6" type="Mouse" name="On object clicked" sid="10369"><param id="0" name="Mouse button">0</param><param id="1" name="Click type">0</param><param id="2" name="Object clicked">PvP</param></condition></conditions><actions><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
+  <event-block sid="10373"><conditions><condition id="7" type="Mouse" name="Cursor is over object" sid="10374"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-16" type="PvP" name="Set opacity" sid="10375"><param id="0" name="Opacity">86</param></action></actions></event-block>
+  </events>
+</c2eventsheet>

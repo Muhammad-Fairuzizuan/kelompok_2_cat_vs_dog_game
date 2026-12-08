@@ -1,25 +1,31 @@
-# Cat vs Dog – Bone Battle
+# Cat vs Dog - Bone Battle (Kelompok 4)
 
-Game artileri satu pemain untuk Kelompok 2. Buka CatVsDog.capx di Construct 2 r280 Free Edition, pilih L_MainMenu, lalu tekan F5.
+Proyek game 2D artileri yang dibuat menggunakan **Construct 2 (r280)**.
 
-## Bermain dari hasil ekspor
+## Struktur Repository
 
-Ekstrak paket ZIP. Buka terminal di direktori yang berisi README ini dan jalankan:
+- `project/` - **Source utama proyek Construct 2** dalam format *Project Folder* (direkomendasikan untuk kolaborasi Git dan edit menggunakan AI).
+  - Buka file `project/Cat vs Dog - Bone Battle.caproj` di Construct 2.
+- `CatVsDog.capx` - Versi *single-file* (`.capx`) terbaru yang 100% sinkron dengan isi folder `project/`.
 
-```powershell
-python -m http.server 8000 --bind 127.0.0.1 --directory HTML5
-```
+## Fitur Versi Terbaru
 
-Buka http://127.0.0.1:8000 di browser desktop. Server lokal hanya membutuhkan Python dan dapat dihentikan dengan Ctrl+C.
+- Mode **Single Player (vs AI)** dan **PvP**
+- Sistem ronde & skor kemenangan (`CatWins` / `DogWins`)
+- Kontrol **Mouse** dan **Keyboard**
+- Fitur **Pause** (`PauseBtn`)
+- Animasi karakter 15 frame & aset visual terbaru
 
-## Kontrol
+## Cara Membuka & Menjalankan
 
-Klik Play, pilih kartu Cat atau Dog, lalu klik Start Battle. Gerakkan mouse ke atas dan ke arah lawan, tahan tombol kiri untuk mengisi daya, lalu lepaskan. Sebagai percobaan pertama saat angin tenang, gunakan sudut sekitar 45° dan daya 73%. Lima lemparan tepat sasaran menghabiskan 100 HP.
+1. Buka **Construct 2**.
+2. Pilih **File -> Open**, lalu buka:
+   - `project/Cat vs Dog - Bone Battle.caproj` *(disarankan saat development)*, **atau**
+   - `CatVsDog.capx` *(jika ingin membuka versi single-file)*.
+3. Pilih layout `L_MainMenu`, lalu tekan **F5** untuk preview di browser.
 
-## Isi paket
+## Aturan Development agar Tidak Terjadi Percabangan Versi
 
-- CatVsDog.capx berisi proyek yang dapat diedit beserta semua aset runtime.
-- HTML5 berisi ekspor asli editor dengan jalur aset relatif.
-- assets memuat master SVG, PNG dan audio.
-- screenshots memuat tangkapan canvas saat hasil ekspor dijalankan.
-- GAME_DESIGN, EVENT_SHEET_GUIDE, ASSET_MANIFEST dan TEST_REPORT mendokumentasikan desain, implementasi, aset dan pengujian.
+- Jadikan `project/` sebagai **satu-satunya sumber edit** saat bekerja dengan Git atau AI.
+- Setelah selesai mengedit di Construct 2, simpan ulang `CatVsDog.capx` via **File -> Save as single file...** agar tetap sinkron dengan `project/`.
+- Folder hasil ekspor seperti `HTML5/` tidak perlu di-commit ke repository (sudah diabaikan di `.gitignore`).

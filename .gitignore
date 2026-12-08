@@ -1,0 +1,19 @@
+# Construct 2 backup & temporary files
+*.backup*
+*.autosave
+*.c2backup
+
+# Build / export outputs (generate ulang dari Construct 2)
+HTML5/
+dist/
+build/
+android/
+www/
+
+# Node / tooling
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
