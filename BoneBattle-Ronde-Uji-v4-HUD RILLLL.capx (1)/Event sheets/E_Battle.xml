@@ -1,0 +1,938 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>E_Battle</name>
+    <events>
+        <variable constant="0" name="Phase" sid="10135" static="0" type="number">0</variable>
+        <variable constant="0" name="CatHP" sid="10136" static="0" type="number">100</variable>
+        <variable constant="0" name="DogHP" sid="10137" static="0" type="number">100</variable>
+        <variable constant="0" name="WindForce" sid="10138" static="0" type="number">0</variable>
+        <variable constant="0" name="ShotPower" sid="10139" static="0" type="number">0</variable>
+        <variable constant="0" name="Elevation" sid="10140" static="0" type="number">45</variable>
+        <variable constant="0" name="Side" sid="10141" static="0" type="number">1</variable>
+        <variable constant="0" name="Speed" sid="10142" static="0" type="number">0</variable>
+        <variable constant="0" name="ClockLeft" sid="10143" static="0" type="number">0</variable>
+        <variable constant="0" name="TargetX" sid="10144" static="0" type="number">0</variable>
+        <comment>Opening and controls</comment>
+        <event-block sid="10155">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="10145" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10146" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="10147" type="System">
+                    <param id="0" name="Variable">Side</param>
+                    <param id="1" name="Value">PlayerSide</param>
+                </action>
+                <action id="-9" name="Set value" sid="10148" type="System">
+                    <param id="0" name="Variable">CatHP</param>
+                    <param id="1" name="Value">100</param>
+                </action>
+                <action id="-9" name="Set value" sid="10149" type="System">
+                    <param id="0" name="Variable">DogHP</param>
+                    <param id="1" name="Value">100</param>
+                </action>
+                <action id="-9" name="Set value" sid="10150" type="System">
+                    <param id="0" name="Variable">WindForce</param>
+                    <param id="1" name="Value">choose(-72,-48,-24,0,24,48,72)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10151" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">45</param>
+                </action>
+                <action id="-9" name="Set value" sid="10152" type="System">
+                    <param id="0" name="Variable">ShotPower</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10153" type="Bone" />
+                <action id="-4" name="Set layer visible" sid="10154" type="System">
+                    <param id="0" name="Layer">&quot;Overlay&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="40004" type="System">
+                    <param id="0" name="Variable">NearAt</param>
+                    <param id="1" name="Value">-10</param>
+                </action>
+                <action id="-9" name="Set value" sid="40005" type="System">
+                    <param id="0" name="Variable">NearFlag</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="40006" type="System">
+                    <param id="0" name="Variable">HitFlag</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10160">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10156" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">3</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10157" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">clamp(angle(0,0,max(1,Side*((Touch.TouchCount &gt; 0 ? Touch.X : Mouse.X)-(640 - Side * 380))),max(0,498-(Touch.TouchCount &gt; 0 ? Touch.Y : Mouse.Y))),15,85)</param>
+                </action>
+                <action id="-3" name="Set position" sid="10158" type="Aim">
+                    <param id="0" name="X">640 - Side * 380 + Side*36*cos(Elevation)</param>
+                    <param id="1" name="Y">498-36*sin(Elevation)</param>
+                </action>
+                <action id="-8" name="Set angle" sid="10159" type="Aim">
+                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10165">
+            <conditions>
+                <condition id="0" name="On any touch start" sid="10162" type="Touch" />
+                <condition id="-8" name="Compare two values" sid="10161" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10163" type="System">
+                    <param id="0" name="Variable">ShotPower</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="10164" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10168">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10166" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10167" type="System">
+                    <param id="0" name="Variable">ShotPower</param>
+                    <param id="1" name="Value">min(100,ShotPower+65*dt)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10173">
+            <conditions>
+                <condition id="1" name="On any touch end" sid="10170" type="Touch" />
+                <condition id="-8" name="Compare two values" sid="10169" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10171" type="System">
+                    <param id="0" name="Variable">Speed</param>
+                    <param id="1" name="Value">lerp(150,950,ShotPower/100)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10172" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">3</param>
+                </action>
+            </actions>
+        </event-block>
+        <comment>Opponent chooses a landing point with bounded random error</comment>
+        <event-block sid="10176">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10174" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">2</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10175" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">ClockLeft-dt</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10184">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10177" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">2</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10178" type="System">
+                    <param id="0" name="First value">ClockLeft</param>
+                    <param id="1" name="Comparison">3</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10179" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">random(42,53)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10180" type="System">
+                    <param id="0" name="Variable">TargetX</param>
+                    <param id="1" name="Value">random(711,949)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10181" type="System">
+                    <param id="0" name="Variable">Speed</param>
+                    <param id="1" name="Value">clamp(sqrt(650*TargetX/max(0.1,sin(2*Elevation)+Side*WindForce*2*(sin(Elevation)^2)/650)),150,950)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10182" type="System">
+                    <param id="0" name="Variable">ShotPower</param>
+                    <param id="1" name="Value">clamp((Speed-150)/8,0,100)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10183" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">3</param>
+                </action>
+            </actions>
+        </event-block>
+        <comment>Both sides launch through this event</comment>
+        <event-block sid="10194">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10185" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">3</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="10186" type="System">
+                    <param id="0" name="Object to create">Bone</param>
+                    <param id="1" name="Layer">&quot;Gameplay&quot;</param>
+                    <param id="2" name="X">Side = 1 ? 270 : 986</param>
+                    <param id="3" name="Y">Side = 1 ? 520 : 532</param>
+                </action>
+                <action id="-10" name="Set value" sid="10187" type="Bone">
+                    <param id="0" name="Instance variable">VX</param>
+                    <param id="1" name="Value">Side*Speed*cos(Elevation)</param>
+                </action>
+                <action id="-10" name="Set value" sid="10188" type="Bone">
+                    <param id="0" name="Instance variable">VY</param>
+                    <param id="1" name="Value">-Speed*sin(Elevation)</param>
+                </action>
+                <action id="-10" name="Set value" sid="10189" type="Bone">
+                    <param id="0" name="Instance variable">Owner</param>
+                    <param id="1" name="Value">Side</param>
+                </action>
+                <action id="-10" name="Set value" sid="10190" type="Bone">
+                    <param id="0" name="Instance variable">Lifetime</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-10" name="Set value" sid="10191" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="10192" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">4</param>
+                </action>
+                <action id="0" name="Play" sid="10193" type="Audio">
+                    <param id="0" name="Audio file">Whoosh</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Set value" sid="40007" type="System">
+                    <param id="0" name="Variable">NearAt</param>
+                    <param id="1" name="Value">-10</param>
+                </action>
+                <action id="-9" name="Set value" sid="40008" type="System">
+                    <param id="0" name="Variable">NearFlag</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="40009" type="System">
+                    <param id="0" name="Variable">HitFlag</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="5" name="Set frame" sid="40012" type="Bone">
+                    <param id="0" name="Frame number">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10201">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10195" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Set position" sid="10196" type="Bone">
+                    <param id="0" name="X">Bone.X+Bone.VX*dt+0.5*WindForce*dt*dt</param>
+                    <param id="1" name="Y">Bone.Y+Bone.VY*dt+325*dt*dt</param>
+                </action>
+                <action id="-10" name="Set value" sid="10197" type="Bone">
+                    <param id="0" name="Instance variable">VX</param>
+                    <param id="1" name="Value">Bone.VX+WindForce*dt</param>
+                </action>
+                <action id="-10" name="Set value" sid="10198" type="Bone">
+                    <param id="0" name="Instance variable">VY</param>
+                    <param id="1" name="Value">Bone.VY+650*dt</param>
+                </action>
+                <action id="-10" name="Set value" sid="10199" type="Bone">
+                    <param id="0" name="Instance variable">Lifetime</param>
+                    <param id="1" name="Value">Bone.Lifetime+dt</param>
+                </action>
+                <action id="-8" name="Set angle" sid="10200" type="Bone">
+                    <param id="0" name="Angle">Bone.Angle+Side*320*dt</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10214">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10202" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10203" type="System">
+                    <param id="0" name="First value">Bone.IsResolved</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10204" type="System">
+                    <param id="0" name="First value">Bone.Owner</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">-1</param>
+                </condition>
+                <condition id="1" name="Is overlapping another object" sid="10205" type="Bone">
+                    <param id="0" name="Object">Cat</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10206" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10207" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10208" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10209" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="-9" name="Set value" sid="10210" type="System">
+                    <param id="0" name="Variable">CatHP</param>
+                    <param id="1" name="Value">max(0,CatHP-20)</param>
+                </action>
+                <action id="5" name="Set frame" sid="10211" type="Cat">
+                    <param id="0" name="Frame number">4</param>
+                </action>
+                <action id="0" name="Play" sid="10212" type="Audio">
+                    <param id="0" name="Audio file">Pop</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10213" type="Bone" />
+                <action id="-9" name="Set value" sid="40010" type="System">
+                    <param id="0" name="Variable">HitFlag</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10227">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10215" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10216" type="System">
+                    <param id="0" name="First value">Bone.IsResolved</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10217" type="System">
+                    <param id="0" name="First value">Bone.Owner</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+                <condition id="1" name="Is overlapping another object" sid="10218" type="Bone">
+                    <param id="0" name="Object">Dog</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10219" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10220" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10221" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10222" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="-9" name="Set value" sid="10223" type="System">
+                    <param id="0" name="Variable">DogHP</param>
+                    <param id="1" name="Value">max(0,DogHP-20)</param>
+                </action>
+                <action id="5" name="Set frame" sid="10224" type="Dog">
+                    <param id="0" name="Frame number">4</param>
+                </action>
+                <action id="0" name="Play" sid="10225" type="Audio">
+                    <param id="0" name="Audio file">Pop</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10226" type="Bone" />
+                <action id="-9" name="Set value" sid="40011" type="System">
+                    <param id="0" name="Variable">HitFlag</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="40013">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="40014" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40015" type="System">
+                    <param id="0" name="First value">abs(Bone.X-(Side=1 ? Dog.X : Cat.X))</param>
+                    <param id="1" name="Comparison">3</param>
+                    <param id="2" name="Second value">60</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40016" type="System">
+                    <param id="0" name="First value">Bone.Y</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Second value">397</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40017" type="System">
+                    <param id="0" name="First value">Bone.Y</param>
+                    <param id="1" name="Comparison">2</param>
+                    <param id="2" name="Second value">460</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="40018" type="System">
+                    <param id="0" name="Variable">NearFlag</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="40019">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="40020" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40021" type="System">
+                    <param id="0" name="First value">NearFlag</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40022" type="System">
+                    <param id="0" name="First value">NearAt</param>
+                    <param id="1" name="Comparison">2</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="40023" type="System">
+                    <param id="0" name="First value">Side*(Bone.X-(Side=1 ? Dog.X : Cat.X))</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Second value">65</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="40024" type="System">
+                    <param id="0" name="Variable">NearAt</param>
+                    <param id="1" name="Value">time</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10236">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10228" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="1" name="Is overlapping another object" sid="10229" type="Bone">
+                    <param id="0" name="Object">Fence</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10230" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10231" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10232" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10233" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="0" name="Play" sid="10234" type="Audio">
+                    <param id="0" name="Audio file">Thud</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10235" type="Bone" />
+            </actions>
+        </event-block>
+        <event-block sid="10245">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10237" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10238" type="System">
+                    <param id="0" name="First value">Bone.Y</param>
+                    <param id="1" name="Comparison">5</param>
+                    <param id="2" name="Second value">598</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10239" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10240" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10241" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10242" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="0" name="Play" sid="10243" type="Audio">
+                    <param id="0" name="Audio file">Thud</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10244" type="Bone" />
+            </actions>
+        </event-block>
+        <event-block sid="10254">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10246" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10247" type="System">
+                    <param id="0" name="First value">Bone.X</param>
+                    <param id="1" name="Comparison">2</param>
+                    <param id="2" name="Second value">-36</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10248" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10249" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10250" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10251" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="0" name="Play" sid="10252" type="Audio">
+                    <param id="0" name="Audio file">Thud</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10253" type="Bone" />
+            </actions>
+        </event-block>
+        <event-block sid="10263">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10255" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10256" type="System">
+                    <param id="0" name="First value">Bone.X</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Second value">1316</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10257" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10258" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10259" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10260" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="0" name="Play" sid="10261" type="Audio">
+                    <param id="0" name="Audio file">Thud</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10262" type="Bone" />
+            </actions>
+        </event-block>
+        <event-block sid="10272">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10264" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">4</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10265" type="System">
+                    <param id="0" name="First value">Bone.Lifetime</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Second value">6</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="10266" type="Bone">
+                    <param id="0" name="Instance variable">IsResolved</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-3" name="Set position" sid="10267" type="Puff">
+                    <param id="0" name="X">clamp(Bone.X,0,1280)</param>
+                    <param id="1" name="Y">clamp(Bone.Y,0,602)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10268" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">5</param>
+                </action>
+                <action id="-9" name="Set value" sid="10269" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">0.55</param>
+                </action>
+                <action id="0" name="Play" sid="10270" type="Audio">
+                    <param id="0" name="Audio file">Thud</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="-9" name="Destroy" sid="10271" type="Bone" />
+            </actions>
+        </event-block>
+        <comment>Resolve impact, then hand the turn to the other side</comment>
+        <event-block sid="10275">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10273" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">5</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10274" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">ClockLeft-dt</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10286">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10276" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">5</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10277" type="System">
+                    <param id="0" name="First value">ClockLeft</param>
+                    <param id="1" name="Comparison">3</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10278" type="System">
+                    <param id="0" name="First value">min(CatHP,DogHP)</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10279" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">6</param>
+                </action>
+                <action id="-3" name="Set position" sid="10280" type="Puff">
+                    <param id="0" name="X">-400</param>
+                    <param id="1" name="Y">-400</param>
+                </action>
+                <action id="5" name="Set frame" sid="10281" type="Cat">
+                    <param id="0" name="Frame number">CatHP &gt; 0 ? 21 : 22</param>
+                </action>
+                <action id="5" name="Set frame" sid="10282" type="Dog">
+                    <param id="0" name="Frame number">DogHP &gt; 0 ? 21 : 22</param>
+                </action>
+                <action id="0" name="Set text" sid="10283" type="ResultText">
+                    <param id="0" name="Text">GameMode = 1 ? ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? &quot;Player 1 Wins!&quot; : &quot;Player 2 Wins!&quot;) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? &quot;Victory!&quot; : &quot;Defeat&quot;)</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="10284" type="System">
+                    <param id="0" name="Layer">&quot;Overlay&quot;</param>
+                    <param id="1" name="Visibility">1</param>
+                </action>
+                <action id="0" name="Play" sid="10285" type="Audio">
+                    <param id="0" name="Audio file">Cheer</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-9</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10299">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10287" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">5</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10288" type="System">
+                    <param id="0" name="First value">ClockLeft</param>
+                    <param id="1" name="Comparison">3</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10289" type="System">
+                    <param id="0" name="First value">min(CatHP,DogHP)</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="10290" type="System">
+                    <param id="0" name="Variable">Side</param>
+                    <param id="1" name="Value">-Side</param>
+                </action>
+                <action id="-9" name="Set value" sid="10291" type="System">
+                    <param id="0" name="Variable">Phase</param>
+                    <param id="1" name="Value">GameMode = 1 ? 0 : (Side = PlayerSide ? 0 : 2)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10292" type="System">
+                    <param id="0" name="Variable">ClockLeft</param>
+                    <param id="1" name="Value">random(0.85,1.35)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10293" type="System">
+                    <param id="0" name="Variable">WindForce</param>
+                    <param id="1" name="Value">choose(-72,-48,-24,0,24,48,72)</param>
+                </action>
+                <action id="-9" name="Set value" sid="10294" type="System">
+                    <param id="0" name="Variable">ShotPower</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="10295" type="System">
+                    <param id="0" name="Variable">Elevation</param>
+                    <param id="1" name="Value">45</param>
+                </action>
+                <action id="-3" name="Set position" sid="10296" type="Puff">
+                    <param id="0" name="X">-400</param>
+                    <param id="1" name="Y">-400</param>
+                </action>
+                <action id="5" name="Set frame" sid="10297" type="Cat">
+                    <param id="0" name="Frame number">0</param>
+                </action>
+                <action id="5" name="Set frame" sid="10298" type="Dog">
+                    <param id="0" name="Frame number">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="40031" type="System">
+                    <param id="0" name="Variable">HitFlag</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="40032" type="System">
+                    <param id="0" name="Variable">NearAt</param>
+                    <param id="1" name="Value">-10</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10303">
+            <conditions>
+                <condition id="3" name="On touched object" sid="10301" type="Touch">
+                    <param id="0" name="Object">Again</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10300" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">6</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-26" name="Restart layout" sid="10302" type="System" />
+            </actions>
+        </event-block>
+        <event-block sid="10307">
+            <conditions>
+                <condition id="3" name="On touched object" sid="10305" type="Touch">
+                    <param id="0" name="Object">Home</param>
+                </condition>
+                <condition id="-8" name="Compare two values" sid="10304" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">6</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Go to layout" sid="10306" type="System">
+                    <param id="0" name="Layout">L_MainMenu</param>
+                </action>
+            </actions>
+        </event-block>
+        <comment>HUD and character feedback</comment>
+        <event-block sid="10318">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="10308" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Set text" sid="10309" type="CatText">
+                    <param id="0" name="Text">GameMode = 1 ? (PlayerSide = 1 ? &quot;P1 Cat  &quot; : &quot;P2 Cat  &quot;) &amp; CatHP &amp; &quot;/100&quot; : &quot;Cat   &quot; &amp; CatHP &amp; &quot; / 100&quot;</param>
+                </action>
+                <action id="0" name="Set text" sid="10310" type="DogText">
+                    <param id="0" name="Text">GameMode = 1 ? (PlayerSide = -1 ? &quot;P1 Dog  &quot; : &quot;P2 Dog  &quot;) &amp; DogHP &amp; &quot;/100&quot; : &quot;Dog   &quot; &amp; DogHP &amp; &quot; / 100&quot;</param>
+                </action>
+                <action id="0" name="Set text" sid="10311" type="WindText">
+                    <param id="0" name="Text">WindForce = 0 ? &quot;Wind: calm&quot; : (WindForce &lt; 0 ? &quot;Wind: left  &quot; : &quot;Wind: right  &quot;) &amp; abs(WindForce)</param>
+                </action>
+                <action id="0" name="Set text" sid="10312" type="TurnText">
+                    <param id="0" name="Text">Phase = 6 ? &quot;Match over&quot; : (GameMode = 1 ? (Side = PlayerSide ? &quot;P1 Turn (&quot; &amp; (Side = 1 ? &quot;Cat&quot; : &quot;Dog&quot;) &amp; &quot;)&quot; : &quot;P2 Turn (&quot; &amp; (Side = 1 ? &quot;Cat&quot; : &quot;Dog&quot;) &amp; &quot;)&quot;) : (Side = PlayerSide ? &quot;Your turn&quot; : &quot;Rival turn&quot;))</param>
+                </action>
+                <action id="0" name="Set text" sid="10313" type="AngleText">
+                    <param id="0" name="Text">&quot;Angle   &quot; &amp; round(Elevation) &amp; &quot;°&quot;</param>
+                </action>
+                <action id="0" name="Set text" sid="10314" type="PowerText">
+                    <param id="0" name="Text">&quot;Power   &quot; &amp; round(ShotPower) &amp; &quot;%&quot;</param>
+                </action>
+                <action id="-5" name="Set width" sid="10315" type="CatBar">
+                    <param id="0" name="Width">2*CatHP</param>
+                </action>
+                <action id="-5" name="Set width" sid="10316" type="DogBar">
+                    <param id="0" name="Width">2*DogHP</param>
+                </action>
+                <action id="-5" name="Set width" sid="10317" type="PowerBar">
+                    <param id="0" name="Width">2*ShotPower</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10321">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="10319" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">5</param>
+                    <param id="2" name="Second value">2</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Set position" sid="10320" type="Aim">
+                    <param id="0" name="X">-400</param>
+                    <param id="1" name="Y">-400</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10357">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="10354" type="System" />
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="10355" type="Again">
+                    <param id="0" name="Opacity">100</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="10356" type="Home">
+                    <param id="0" name="Opacity">100</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10360">
+            <conditions>
+                <condition id="7" name="Cursor is over object" sid="10358" type="Mouse">
+                    <param id="0" name="Object">Again</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="10359" type="Again">
+                    <param id="0" name="Opacity">86</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="10363">
+            <conditions>
+                <condition id="7" name="Cursor is over object" sid="10361" type="Mouse">
+                    <param id="0" name="Object">Home</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="10362" type="Home">
+                    <param id="0" name="Opacity">86</param>
+                </action>
+            </actions>
+        </event-block>
+        <variable constant="0" name="NearAt" sid="40001" static="0" type="number">-10</variable>
+        <variable constant="0" name="NearFlag" sid="40002" static="0" type="number">0</variable>
+        <variable constant="0" name="HitFlag" sid="40003" static="0" type="number">0</variable>
+        <event-block sid="40025">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="40026" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">2</param>
+                    <param id="2" name="Second value">6</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="5" name="Set frame" sid="40027" type="Cat">
+                    <param id="0" name="Frame number">(Side=1 ? (Phase=1 ? 3 : (Phase=4 ? (Bone.Lifetime&lt;0.12 ? 4 : (Bone.Lifetime&lt;0.34 ? 5 : (Bone.Lifetime&lt;0.65 ? 6 : (floor(time*10)%35=32 ? 2 : floor(time*2)%2)))) : (floor(time*10)%35=32 ? 2 : floor(time*2)%2))) : (HitFlag=1 ? (ClockLeft&gt;0.32 ? 8 : 9) : (NearAt&gt;=0 ? (time-NearAt&lt;0.12 ? 11 : 12) : (floor(time*10)%35=32 ? 2 : floor(time*2)%2))))</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="40028">
+            <conditions>
+                <condition id="-8" name="Compare two values" sid="40029" type="System">
+                    <param id="0" name="First value">Phase</param>
+                    <param id="1" name="Comparison">2</param>
+                    <param id="2" name="Second value">6</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="5" name="Set frame" sid="40030" type="Dog">
+                    <param id="0" name="Frame number">(Side=-1 ? (Phase=1 ? 3 : (Phase=4 ? (Bone.Lifetime&lt;0.12 ? 4 : (Bone.Lifetime&lt;0.34 ? 5 : (Bone.Lifetime&lt;0.65 ? 6 : (floor(time*2)%3)))) : (floor(time*2)%3))) : (HitFlag=1 ? (ClockLeft&gt;0.32 ? 8 : 9) : (NearAt&gt;=0 ? (time-NearAt&lt;0.12 ? 11 : 12) : (floor(time*2)%3))))</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>
