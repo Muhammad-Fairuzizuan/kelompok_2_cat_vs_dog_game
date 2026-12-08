@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <c2layout>
     <name>L_Battle</name>
     <sid>10130</sid>
@@ -13,10 +13,10 @@
     </margins>
     <unbounded-scrolling>0</unbounded-scrolling>
     <layers>
-        <layer name="Background" sid="10131">
+        <layer name="Gameplay" sid="10132">
             <initially-visible>1</initially-visible>
             <background-color>255,255,255</background-color>
-            <transparent>0</transparent>
+            <transparent>1</transparent>
             <parallax>
                 <x>1</x>
                 <y>1</y>
@@ -51,26 +51,7 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-            </instances>
-            <effects />
-        </layer>
-        <layer name="Gameplay" sid="10132">
-            <initially-visible>1</initially-visible>
-            <background-color>255,255,255</background-color>
-            <transparent>1</transparent>
-            <parallax>
-                <x>1</x>
-                <y>1</y>
-            </parallax>
-            <zoom-rate>1</zoom-rate>
-            <opacity>1</opacity>
-            <force-own-texture>0</force-own-texture>
-            <global>0</global>
-            <use-render-cells>0</use-render-cells>
-            <blend-mode>0</blend-mode>
-            <effect-fallback>0</effect-fallback>
-            <instances>
-                <instance type="Cat" uid="33">
+            <instance type="Cat" uid="33">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <initial-animation>Default</initial-animation>
@@ -116,7 +97,7 @@
                 </instance>
                 <instance type="Fence" uid="35">
                     <properties>
-                        <initial-visibility>Visible</initial-visibility>
+                        <initial-visibility>Invisible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
@@ -125,10 +106,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>638.556945801</x>
-                        <y>544.667419434</y>
+                        <y>504</y>
                         <z>0</z>
                         <width>34.633594513</width>
-                        <height>298.714782715</height>
+                        <height>212</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -156,11 +137,11 @@
                         <x>-400</x>
                         <y>-400</y>
                         <z>0</z>
-                        <width>44</width>
-                        <height>24</height>
+                        <width>58</width>
+                        <height>22</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.508196712</hotspotY>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -178,10 +159,10 @@
                         <x>295</x>
                         <y>495</y>
                         <z>0</z>
-                        <width>70</width>
-                        <height>24</height>
+                        <width>62</width>
+                        <height>48</height>
                         <depth>0</depth>
-                        <hotspotX>0.5</hotspotX>
+                        <hotspotX>0.339286</hotspotX>
                         <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
@@ -200,8 +181,30 @@
                         <x>-400</x>
                         <y>-400</y>
                         <z>0</z>
-                        <width>66</width>
-                        <height>64</height>
+                        <width>116</width>
+                        <height>82</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="TurnPointer" uid="75">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>190</x>
+                        <y>418</y>
+                        <z>0</z>
+                        <width>36</width>
+                        <height>58</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -238,14 +241,36 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>165</x>
-                        <y>62</y>
+                        <x>208</x>
+                        <y>58</y>
                         <z>0</z>
-                        <width>300</width>
-                        <height>85</height>
+                        <width>292</width>
+                        <height>80</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.505882382</hotspotY>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="CatEmblem" uid="70">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>68</x>
+                        <y>58</y>
+                        <z>0</z>
+                        <width>76</width>
+                        <height>59</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -260,11 +285,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>165</x>
-                        <y>83</y>
+                        <x>218</x>
+                        <y>73</y>
                         <z>0</z>
-                        <width>200</width>
-                        <height>16</height>
+                        <width>206</width>
+                        <height>18</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -282,11 +307,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>65</x>
-                        <y>83</y>
+                        <x>118</x>
+                        <y>73</y>
                         <z>0</z>
                         <width>200</width>
-                        <height>14</height>
+                        <height>12</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -296,9 +321,9 @@
                 </instance>
                 <instance type="CatText" uid="42">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-27,700,0</font>
+                        <font>Trebuchet MS,-23,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -309,11 +334,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>25</x>
-                        <y>30</y>
+                        <x>108</x>
+                        <y>26</y>
                         <z>0</z>
-                        <width>280</width>
-                        <height>40</height>
+                        <width>224</width>
+                        <height>34</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -331,14 +356,36 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1115</x>
-                        <y>62</y>
+                        <x>1004</x>
+                        <y>58</y>
                         <z>0</z>
-                        <width>300</width>
-                        <height>85</height>
+                        <width>292</width>
+                        <height>80</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.505882382</hotspotY>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="DogEmblem" uid="71">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>1144</x>
+                        <y>58</y>
+                        <z>0</z>
+                        <width>72</width>
+                        <height>61</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -353,11 +400,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1115</x>
-                        <y>83</y>
+                        <x>994</x>
+                        <y>73</y>
                         <z>0</z>
-                        <width>200</width>
-                        <height>16</height>
+                        <width>206</width>
+                        <height>18</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -375,11 +422,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1015</x>
-                        <y>83</y>
+                        <x>894</x>
+                        <y>73</y>
                         <z>0</z>
                         <width>200</width>
-                        <height>14</height>
+                        <height>12</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -389,9 +436,9 @@
                 </instance>
                 <instance type="DogText" uid="46">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-27,700,0</font>
+                        <font>Trebuchet MS,-23,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -402,11 +449,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>975</x>
-                        <y>30</y>
+                        <x>876</x>
+                        <y>26</y>
                         <z>0</z>
-                        <width>280</width>
-                        <height>40</height>
+                        <width>224</width>
+                        <height>34</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -425,47 +472,42 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>62</y>
+                        <y>58</y>
                         <z>0</z>
-                        <width>375</width>
-                        <height>85</height>
+                        <width>336</width>
+                        <height>80</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.505882382</hotspotY>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="WindIcon" uid="72">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>564</x>
+                        <y>42</y>
+                        <z>0</z>
+                        <width>44</width>
+                        <height>19</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
                 </instance>
                 <instance type="WindText" uid="48">
                     <properties>
-                        <text></text>
-                        <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-24,700,0</font>
-                        <color>62,29,14</color>
-                        <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Center</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
-                        <wrapping>Word</wrapping>
-                        <line-height>0</line-height>
-                    </properties>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>462</x>
-                        <y>28</y>
-                        <z>0</z>
-                        <width>356</width>
-                        <height>35</height>
-                        <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
-                <instance type="TurnText" uid="49">
-                    <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
                         <font>Trebuchet MS,-22,700,0</font>
                         <color>62,29,14</color>
@@ -478,11 +520,38 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>462</x>
-                        <y>62</y>
+                        <x>582</x>
+                        <y>25</y>
                         <z>0</z>
-                        <width>356</width>
-                        <height>31</height>
+                        <width>176</width>
+                        <height>33</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="TurnText" uid="49">
+                    <properties>
+                        <text />
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Trebuchet MS,-20,700,0</font>
+                        <color>62,29,14</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Top-left</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>482</x>
+                        <y>58</y>
+                        <z>0</z>
+                        <width>316</width>
+                        <height>30</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -501,10 +570,54 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>666</y>
+                        <y>668</y>
                         <z>0</z>
-                        <width>920</width>
-                        <height>74</height>
+                        <width>960</width>
+                        <height>64</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="AngleIcon" uid="73">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>232</x>
+                        <y>668</y>
+                        <z>0</z>
+                        <width>36</width>
+                        <height>26</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PowerIcon" uid="74">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>492</x>
+                        <y>668</y>
+                        <z>0</z>
+                        <width>24</width>
+                        <height>33</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -522,10 +635,10 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>640</x>
-                        <y>675</y>
+                        <x>628</x>
+                        <y>678</y>
                         <z>0</z>
-                        <width>200</width>
+                        <width>206</width>
                         <height>16</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
@@ -544,11 +657,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>540</x>
-                        <y>675</y>
+                        <x>528</x>
+                        <y>678</y>
                         <z>0</z>
                         <width>200</width>
-                        <height>14</height>
+                        <height>11</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -558,9 +671,9 @@
                 </instance>
                 <instance type="AngleText" uid="53">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-24,700,0</font>
+                        <font>Trebuchet MS,-22,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -571,11 +684,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>237</x>
-                        <y>640</y>
+                        <x>256</x>
+                        <y>646</y>
                         <z>0</z>
-                        <width>236</width>
-                        <height>55</height>
+                        <width>180</width>
+                        <height>44</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -585,9 +698,9 @@
                 </instance>
                 <instance type="PowerText" uid="54">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-20,700,0</font>
+                        <font>Trebuchet MS,-18,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -598,11 +711,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>535</x>
-                        <y>636</y>
+                        <x>522</x>
+                        <y>642</y>
                         <z>0</z>
-                        <width>210</width>
-                        <height>30</height>
+                        <width>212</width>
+                        <height>26</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -612,9 +725,10 @@
                 </instance>
                 <instance type="Caption" uid="55">
                     <properties>
-                        <text>Hold to charge&#x0A;Release to throw</text>
+                        <text>Hold to charge
+Release to throw</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-19,700,0</font>
+                        <font>Trebuchet MS,-17,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -625,11 +739,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>808</x>
-                        <y>636</y>
+                        <x>805</x>
+                        <y>643</y>
                         <z>0</z>
-                        <width>234</width>
-                        <height>58</height>
+                        <width>270</width>
+                        <height>50</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -647,11 +761,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1215</x>
-                        <y>666</y>
+                        <x>1232</x>
+                        <y>58</y>
                         <z>0</z>
-                        <width>64</width>
-                        <height>64</height>
+                        <width>58</width>
+                        <height>58</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -659,34 +773,7 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="PauseText" uid="62">
-                    <properties>
-                        <text />
-                        <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-32,700,0</font>
-                        <color>62,29,14</color>
-                        <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Center</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
-                        <wrapping>Word</wrapping>
-                        <line-height>0</line-height>
-                    </properties>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>290</x>
-                        <y>200</y>
-                        <z>0</z>
-                        <width>700</width>
-                        <height>80</height>
-                        <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
-            </instances>
+                </instances>
             <effects />
         </layer>
         <layer name="Overlay" sid="10134">
@@ -705,33 +792,77 @@
             <blend-mode>0</blend-mode>
             <effect-fallback>0</effect-fallback>
             <instances>
-                <instance type="Panel" uid="56">
+                <instance type="Scrim" uid="65">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>360</y>
+                        <z>0</z>
+                        <width>1280</width>
+                        <height>720</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>0.55</opacity>
+                    </world>
+                </instance>
+                <instance type="Panel" uid="56">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>1</initial-frame>
                         <collisions>Enabled</collisions>
                     </properties>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>350</y>
+                        <y>360</y>
                         <z>0</z>
-                        <width>650</width>
-                        <height>400</height>
+                        <width>740</width>
+                        <height>389</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.500990093</hotspotY>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Trophy" uid="78">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>228</y>
+                        <z>0</z>
+                        <width>80</width>
+                        <height>70</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
                 </instance>
                 <instance type="ResultText" uid="57">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-56,700,0</font>
+                        <font>Trebuchet MS,-42,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -743,10 +874,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>342</x>
-                        <y>183</y>
+                        <y>268</y>
                         <z>0</z>
                         <width>596</width>
-                        <height>140</height>
+                        <height>106</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -754,11 +885,11 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="Caption" uid="58">
+                <instance type="ResultSubtitle" uid="58">
                     <properties>
                         <text>Ready for another round?</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-25,700,0</font>
+                        <font>Trebuchet MS,-22,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -770,10 +901,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>350</x>
-                        <y>320</y>
+                        <y>376</y>
                         <z>0</z>
                         <width>580</width>
-                        <height>53</height>
+                        <height>40</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -791,11 +922,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>504</x>
-                        <y>457</y>
+                        <x>552</x>
+                        <y>472</y>
                         <z>0</z>
-                        <width>240</width>
-                        <height>64</height>
+                        <width>132</width>
+                        <height>83</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -813,11 +944,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>775</x>
-                        <y>457</y>
+                        <x>728</x>
+                        <y>472</y>
                         <z>0</z>
-                        <width>240</width>
-                        <height>64</height>
+                        <width>132</width>
+                        <height>82</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -827,6 +958,143 @@
                 </instance>
             </instances>
             <effects />
+        </layer>
+    <layer name="PauseOverlay" sid="50004">
+            <initially-visible>0</initially-visible>
+            <background-color>255,255,255</background-color>
+            <transparent>1</transparent>
+            <parallax>
+                <x>1</x>
+                <y>1</y>
+            </parallax>
+            <zoom-rate>1</zoom-rate>
+            <opacity>1</opacity>
+            <force-own-texture>0</force-own-texture>
+            <global>0</global>
+            <use-render-cells>0</use-render-cells>
+            <blend-mode>0</blend-mode>
+            <effect-fallback>0</effect-fallback>
+            <instances><instance type="Scrim" uid="66">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Disabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>360</y>
+                        <z>0</z>
+                        <width>1280</width>
+                        <height>720</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>0.55</opacity>
+                    </world>
+                </instance>
+                <instance type="Panel" uid="67">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>360</y>
+                        <z>0</z>
+                        <width>520</width>
+                        <height>330</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Caption" uid="79">
+                    <properties>
+                        <text>PAUSED</text>
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Trebuchet MS,-34,700,0</font>
+                        <color>62,29,14</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Top-left</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>400</x>
+                        <y>204</y>
+                        <z>0</z>
+                        <width>480</width>
+                        <height>48</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PauseText" uid="62">
+                    <properties>
+                        <text />
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Trebuchet MS,-24,700,0</font>
+                        <color>62,29,14</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Top-left</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>400</x>
+                        <y>296</y>
+                        <z>0</z>
+                        <width>480</width>
+                        <height>76</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+            <instance type="Home" uid="68">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>446</y>
+                        <z>0</z>
+                        <width>132</width>
+                        <height>82</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+            </instances><effects />
         </layer>
     </layers>
     <nonworld-instances />

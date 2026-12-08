@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <c2layout>
     <name>L_CharacterSelect</name>
     <sid>10100</sid>
@@ -110,11 +110,11 @@
                         <x>455</x>
                         <y>335</y>
                         <z>0</z>
-                        <width>290</width>
+                        <width>292</width>
                         <height>275</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.50181818</hotspotY>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -181,11 +181,11 @@
                         <x>825</x>
                         <y>335</y>
                         <z>0</z>
-                        <width>290</width>
+                        <width>292</width>
                         <height>275</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.50181818</hotspotY>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -250,10 +250,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>460</x>
-                        <y>598</y>
+                        <y>604</y>
                         <z>0</z>
                         <width>240</width>
-                        <height>64</height>
+                        <height>72</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -272,10 +272,32 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>829</x>
-                        <y>598</y>
+                        <y>604</y>
                         <z>0</z>
                         <width>240</width>
-                        <height>64</height>
+                        <height>73</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="HudPlate" uid="69">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>640</x>
+                        <y>514</y>
+                        <z>0</z>
+                        <width>380</width>
+                        <height>62</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -285,9 +307,9 @@
                 </instance>
                 <instance type="PickText" uid="31">
                     <properties>
-                        <text></text>
+                        <text />
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Trebuchet MS,-30,700,0</font>
+                        <font>Trebuchet MS,-28,700,0</font>
                         <color>62,29,14</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -298,10 +320,10 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>360</x>
-                        <y>481</y>
+                        <x>455</x>
+                        <y>486</y>
                         <z>0</z>
-                        <width>560</width>
+                        <width>370</width>
                         <height>56</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>

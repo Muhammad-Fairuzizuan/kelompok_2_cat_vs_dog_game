@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
   <name>E_CharacterSelect</name>
   <events>
@@ -8,7 +8,7 @@
       </conditions>
       <actions>
         <action id="0" type="Caption" name="Set text" sid="40132">
-          <param id="0" name="Text">Caption.Y &lt; 200 ? (IsPvP = 1 ? &quot;Choose who goes first&quot; : &quot;Choose your character&quot;) : Caption.Text</param>
+          <param id="0" name="Text">Caption.Y &lt; 200 ? (IsPvP = 1 ? "Choose who goes first" : "Choose your character") : Caption.Text</param>
         </action>
       </actions>
     </event-block>
@@ -58,9 +58,9 @@
       </conditions>
       <actions>
         <action id="0" type="PickText" name="Set text" sid="10112">
-          <param id="0" name="Text">IsPvP = 1 ? (PlayerSide = 1 ? &quot;First turn: Cat (PvP)&quot; : &quot;First turn: Dog (PvP)&quot;) : (PlayerSide = 1 ? &quot;Selected: Cat&quot; : &quot;Selected: Dog&quot;)</param>
+          <param id="0" name="Text">IsPvP = 1 ? (PlayerSide = 1 ? "First turn: Cat (PvP)" : "First turn: Dog (PvP)") : (PlayerSide = 1 ? "Selected: Cat" : "Selected: Dog")</param>
         </action>
-      </actions>
+      <action id="5" name="Set frame" sid="40220" type="Card"><param id="0" name="Frame number">Card.X &lt; 640 ? (PlayerSide = 1 ? 1 : 0) : (PlayerSide = -1 ? 1 : 0)</param></action><action id="-16" name="Set opacity" sid="50026" type="Card"><param id="0" name="Opacity">Card.X &lt; 640 ? (PlayerSide = 1 ? 100 : 72) : (PlayerSide = -1 ? 100 : 72)</param></action><action id="5" name="Set frame" sid="50027" type="Cat"><param id="0" name="Frame number">PlayerSide = 1 ? 13 : 0</param></action><action id="-16" name="Set opacity" sid="50028" type="Cat"><param id="0" name="Opacity">PlayerSide = 1 ? 100 : 72</param></action><action id="5" name="Set frame" sid="50029" type="Dog"><param id="0" name="Frame number">PlayerSide = -1 ? 13 : 0</param></action><action id="-16" name="Set opacity" sid="50030" type="Dog"><param id="0" name="Opacity">PlayerSide = -1 ? 100 : 72</param></action></actions>
     </event-block>
     <event-block sid="10116">
       <conditions>

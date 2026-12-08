@@ -125,10 +125,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>210</y>
+                        <y>186</y>
                         <z>0</z>
-                        <width>640</width>
-                        <height>184</height>
+                        <width>580</width>
+                        <height>192</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -147,10 +147,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>414</y>
+                        <y>398</y>
                         <z>0</z>
-                        <width>240</width>
-                        <height>64</height>
+                        <width>264</width>
+                        <height>79</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -169,10 +169,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>496</y>
+                        <y>582</y>
                         <z>0</z>
-                        <width>240</width>
-                        <height>64</height>
+                        <width>264</width>
+                        <height>79</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -191,10 +191,10 @@
                     <effect-fallback>0</effect-fallback>
                     <world>
                         <x>640</x>
-                        <y>578</y>
+                        <y>490</y>
                         <z>0</z>
-                        <width>240</width>
-                        <height>64</height>
+                        <width>264</width>
+                        <height>80</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>

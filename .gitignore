@@ -17,3 +17,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Raw working assets
+assets-remake/
+art-review/

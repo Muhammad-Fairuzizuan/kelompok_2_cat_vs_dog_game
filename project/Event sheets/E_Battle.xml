@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>E_Battle</name>
@@ -56,7 +56,7 @@
                 </action>
                 <action id="-9" name="Destroy" sid="10153" type="Bone" />
                 <action id="-4" name="Set layer visible" sid="10154" type="System">
-                    <param id="0" name="Layer">&quot;Overlay&quot;</param>
+                    <param id="0" name="Layer">"Overlay"</param>
                     <param id="1" name="Visibility">0</param>
                 </action>
                 <action id="-9" name="Set value" sid="40004" type="System">
@@ -94,7 +94,7 @@
                 <action id="-13" name="Set time scale" sid="10473" type="System">
                     <param id="0" name="Time scale">1</param>
                 </action>
-            </actions>
+            <action id="-4" name="Set layer visible" sid="50017" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action></actions>
             <sub-events>
                 <event-block sid="40101">
                     <conditions>
@@ -297,7 +297,7 @@
             <actions>
                 <action id="-3" name="Create object" sid="10186" type="System">
                     <param id="0" name="Object to create">Bone</param>
-                    <param id="1" name="Layer">&quot;Gameplay&quot;</param>
+                    <param id="1" name="Layer">"Gameplay"</param>
                     <param id="2" name="X">640-Side*370</param>
                     <param id="3" name="Y">520</param>
                 </action>
@@ -329,7 +329,7 @@
                     <param id="0" name="Audio file">Whoosh</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Set value" sid="40007" type="System">
                     <param id="0" name="Variable">NearAt</param>
@@ -427,14 +427,14 @@
                     <param id="0" name="Audio file">Pop</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10213" type="Bone" />
                 <action id="-9" name="Set value" sid="40010" type="System">
                     <param id="0" name="Variable">HitFlag</param>
                     <param id="1" name="Value">1</param>
                 </action>
-            </actions>
+            <action id="-16" name="Set opacity" sid="50009" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="10227">
             <conditions>
@@ -485,14 +485,14 @@
                     <param id="0" name="Audio file">Pop</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10226" type="Bone" />
                 <action id="-9" name="Set value" sid="40011" type="System">
                     <param id="0" name="Variable">HitFlag</param>
                     <param id="1" name="Value">1</param>
                 </action>
-            </actions>
+            <action id="-16" name="Set opacity" sid="50010" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="40013">
             <conditions>
@@ -586,10 +586,10 @@
                     <param id="0" name="Audio file">Thud</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10235" type="Bone" />
-            </actions>
+            <action id="-16" name="Set opacity" sid="50011" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="10245">
             <conditions>
@@ -625,10 +625,10 @@
                     <param id="0" name="Audio file">Thud</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10244" type="Bone" />
-            </actions>
+            <action id="-16" name="Set opacity" sid="50012" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="10254">
             <conditions>
@@ -664,10 +664,10 @@
                     <param id="0" name="Audio file">Thud</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10253" type="Bone" />
-            </actions>
+            <action id="-16" name="Set opacity" sid="50013" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="10263">
             <conditions>
@@ -703,10 +703,10 @@
                     <param id="0" name="Audio file">Thud</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10262" type="Bone" />
-            </actions>
+            <action id="-16" name="Set opacity" sid="50014" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <event-block sid="10272">
             <conditions>
@@ -742,10 +742,10 @@
                     <param id="0" name="Audio file">Thud</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                    <param id="1" name="Tag (optional)">""</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10271" type="Bone" />
-            </actions>
+            <action id="-16" name="Set opacity" sid="50015" type="Puff"><param id="0" name="Opacity">100</param></action></actions>
         </event-block>
         <comment>Resolve impact, then hand the turn to the other side</comment>
         <event-block sid="10275">
@@ -761,7 +761,7 @@
                     <param id="0" name="Variable">ClockLeft</param>
                     <param id="1" name="Value">ClockLeft-dt</param>
                 </action>
-            </actions>
+            <action id="-5" name="Set width" sid="50006" type="Puff"><param id="0" name="Width">lerp(96,56,clamp(ClockLeft/0.55,0,1))</param></action><action id="-6" name="Set height" sid="50007" type="Puff"><param id="0" name="Height">lerp(96,56,clamp(ClockLeft/0.55,0,1))</param></action><action id="-16" name="Set opacity" sid="50008" type="Puff"><param id="0" name="Opacity">clamp(ClockLeft/0.55*100,0,100)</param></action></actions>
         </event-block>
         <event-block sid="10286">
             <conditions>
@@ -805,19 +805,20 @@
                     <param id="1" name="Value">DogHP &gt; 0 ? DogWins + 1 : DogWins</param>
                 </action>
 <action id="0" name="Set text" sid="10283" type="ResultText">
-                    <param id="0" name="Text">(CatWins = 2 ? (DogWins &lt; 2 ? &quot;Cat wins the series!&quot; : (IsPvP = 1 ? (CatHP &gt; 0 ? &quot;Cat wins!&quot; : &quot;Dog wins!&quot;) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? &quot;Victory!&quot; : &quot;Defeat&quot;))) : (DogWins = 2 ? (CatWins &lt; 2 ? &quot;Dog wins the series!&quot; : (IsPvP = 1 ? (CatHP &gt; 0 ? &quot;Cat wins!&quot; : &quot;Dog wins!&quot;) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? &quot;Victory!&quot; : &quot;Defeat&quot;))) : (IsPvP = 1 ? (CatHP &gt; 0 ? &quot;Cat wins!&quot; : &quot;Dog wins!&quot;) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? &quot;Victory!&quot; : &quot;Defeat&quot;)))) &amp; newline &amp; (&quot;Cat &quot; &amp; CatWins &amp; &quot; : &quot; &amp; DogWins &amp; &quot; Dog&quot;)</param>
+                    <param id="0" name="Text">(CatWins = 2 ? (DogWins &lt; 2 ? "Cat wins the series!" : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat"))) : (DogWins = 2 ? (CatWins &lt; 2 ? "Dog wins the series!" : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat"))) : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat")))) &amp; newline &amp; ("Cat " &amp; CatWins &amp; " : " &amp; DogWins &amp; " Dog")</param>
                 </action>
                 <action id="-4" name="Set layer visible" sid="10284" type="System">
-                    <param id="0" name="Layer">&quot;Overlay&quot;</param>
+                    <param id="0" name="Layer">"Overlay"</param>
                     <param id="1" name="Visibility">1</param>
                 </action>
-                <action id="0" name="Play" sid="10285" type="Audio">
-                    <param id="0" name="Audio file">Cheer</param>
-                    <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">-9</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                <action id="7" name="Play (by name)" sid="10285" type="Audio">
+                    <param id="0" name="Folder">0</param><param id="1" name="Audio file name">IsPvP = 1 | (PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Cheer" : "Thud"</param>
+                    <param id="3" name="Loop">0</param>
+                    <param id="4" name="Volume">-9</param>
+                    <param id="2" name="Tag (optional)">""</param>
                 </action>
-            </actions>
+            <action id="0" name="Set text" sid="50016" type="ResultSubtitle"><param id="0" name="Text">max(CatWins,DogWins)&gt;=2 ? "Start a new series?" : "Ready for the next round?"</param></action>
+            <action id="-16" name="Set opacity" sid="40225" type="Trophy"><param id="0" name="Opacity">IsPvP = 1 | (PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? 100 : 25</param></action></actions>
         </event-block>
         <event-block sid="10299">
             <conditions>
@@ -907,13 +908,13 @@
                     <param id="2" name="Object clicked">Home</param>
                 </condition>
                 <condition id="-8" name="Compare two values" sid="10304" type="System">
-                    <param id="0" name="First value">Phase</param>
+                    <param id="0" name="First value">(Phase = 6 &amp; Home.UID = 60) | (Paused = 1 &amp; Home.UID = 68)</param>
                     <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Second value">6</param>
+                    <param id="2" name="Second value">1</param>
                 </condition>
             </conditions>
             <actions>
-                <action id="-2" name="Go to layout" sid="10306" type="System">
+                <action id="-9" name="Set value" sid="50024" type="System"><param id="0" name="Variable">Paused</param><param id="1" name="Value">0</param></action><action id="-13" name="Set time scale" sid="50025" type="System"><param id="0" name="Time scale">1</param></action><action id="-2" name="Go to layout" sid="10306" type="System">
                     <param id="0" name="Layout">L_MainMenu</param>
                 </action>
             </actions>
@@ -925,22 +926,22 @@
             </conditions>
             <actions>
                 <action id="0" name="Set text" sid="10309" type="CatText">
-                    <param id="0" name="Text">&quot;Cat   &quot; &amp; CatHP &amp; &quot; / 100&quot;</param>
+                    <param id="0" name="Text">"Cat   " &amp; CatHP &amp; " / 100"</param>
                 </action>
                 <action id="0" name="Set text" sid="10310" type="DogText">
-                    <param id="0" name="Text">&quot;Dog   &quot; &amp; DogHP &amp; &quot; / 100&quot;</param>
+                    <param id="0" name="Text">"Dog   " &amp; DogHP &amp; " / 100"</param>
                 </action>
                 <action id="0" name="Set text" sid="10311" type="WindText">
-                    <param id="0" name="Text">WindForce = 0 ? &quot;Wind: calm&quot; : (WindForce &lt; 0 ? &quot;Wind: left  &quot; : &quot;Wind: right  &quot;) &amp; abs(WindForce)</param>
+                    <param id="0" name="Text">WindForce = 0 ? "Wind: Calm" : (WindForce &lt; 0 ? (abs(WindForce)&gt;=72 ? "&lt;&lt;&lt; " : (abs(WindForce)&gt;=48 ? "&lt;&lt; " : "&lt; ")) &amp; abs(WindForce) : WindForce &amp; (WindForce&gt;=72 ? " &gt;&gt;&gt;" : (WindForce&gt;=48 ? " &gt;&gt;" : " &gt;")))</param>
                 </action>
                 <action id="0" name="Set text" sid="10312" type="TurnText">
-                    <param id="0" name="Text">Phase = 6 ? &quot;Match over&quot; : ((IsPvP = 1 ? (Side = 1 ? &quot;Cat turn&quot; : &quot;Dog turn&quot;) : (Side = PlayerSide ? &quot;Your turn&quot; : &quot;Rival turn&quot;)) &amp; &quot;  (&quot; &amp; CatWins &amp; &quot;-&quot; &amp; DogWins &amp; &quot;)&quot;)</param>
+                    <param id="0" name="Text">Phase = 6 ? "Match over" : ((IsPvP = 1 ? (Side = 1 ? "Cat turn" : "Dog turn") : (Side = PlayerSide ? "Your turn" : "Rival turn")) &amp; "  (" &amp; CatWins &amp; "-" &amp; DogWins &amp; ")")</param>
                 </action>
                 <action id="0" name="Set text" sid="10313" type="AngleText">
-                    <param id="0" name="Text">&quot;Angle   &quot; &amp; round(Elevation) &amp; &quot;°&quot;</param>
+                    <param id="0" name="Text">"Angle   " &amp; round(Elevation) &amp; "°"</param>
                 </action>
                 <action id="0" name="Set text" sid="10314" type="PowerText">
-                    <param id="0" name="Text">&quot;Power   &quot; &amp; round(ShotPower) &amp; &quot;%&quot;</param>
+                    <param id="0" name="Text">"Power   " &amp; round(ShotPower) &amp; "%"</param>
                 </action>
                 <action id="-5" name="Set width" sid="10315" type="CatBar">
                     <param id="0" name="Width">2*CatHP</param>
@@ -950,6 +951,16 @@
                 </action>
                 <action id="-5" name="Set width" sid="10317" type="PowerBar">
                     <param id="0" name="Width">2*ShotPower</param>
+                </action>
+                <action id="-5" name="Set width" sid="40221" type="WindIcon">
+                    <param id="0" name="Width">WindForce &lt; 0 ? -44 : 44</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="40222" type="WindIcon">
+                    <param id="0" name="Opacity">WindForce = 0 ? 30 : 100</param>
+                </action>
+                <action id="-3" name="Set position" sid="40223" type="TurnPointer">
+                    <param id="0" name="X">Phase &lt;= 1 ? (Side = 1 ? 190 : 1090) : -400</param>
+                    <param id="1" name="Y">Phase &lt;= 1 ? 426 + sin(time*360)*6 : -400</param>
                 </action>
             </actions>
         </event-block>
@@ -1052,7 +1063,8 @@
                 <action id="-8" name="Set angle" sid="10403" type="Aim">
                     <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
                 </action>
-            </actions>
+            <action id="-5" name="Set width" sid="50005" type="Aim"><param id="0" name="Width">lerp(56,92,ShotPower/100)</param></action>
+            <action id="-6" name="Set height" sid="40224" type="Aim"><param id="0" name="Height">lerp(43,71,ShotPower/100)</param></action></actions>
         </event-block>
   <event-block sid="10404">
             <conditions>
@@ -1274,7 +1286,7 @@
                     <param id="0" name="Frame number">Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10449" type="PauseText">
-                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Press Esc or click button to resume&quot;:&quot;&quot;</param>
+                    <param id="0" name="Text">Paused = 1 ? "Press Esc or Play button to resume" : ""</param>
                 </action>
                             </actions>
         </event-block>
@@ -1328,9 +1340,19 @@
                     <param id="0" name="Frame number">Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10464" type="PauseText">
-                    <param id="0" name="Text">Paused=1?&quot;PAUSED&quot; &amp; newline &amp; &quot;Press Esc or click button to resume&quot;:&quot;&quot;</param>
+                    <param id="0" name="Text">Paused = 1 ? "Press Esc or Play button to resume" : ""</param>
                 </action>
                             </actions>
         </event-block>
-  </events>
+  <event-block sid="50018"><conditions><condition id="-8" name="Compare two values" sid="50019" type="System">
+                    <param id="0" name="First value">Paused</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">0</param>
+                </condition>
+            </conditions><actions><action id="-4" name="Set layer visible" sid="50020" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">0</param></action></actions></event-block><event-block sid="50021"><conditions><condition id="-8" name="Compare two values" sid="50022" type="System">
+                    <param id="0" name="First value">Paused</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Second value">1</param>
+                </condition>
+            </conditions><actions><action id="-4" name="Set layer visible" sid="50023" type="System"><param id="0" name="Layer">"PauseOverlay"</param><param id="1" name="Visibility">1</param></action></actions></event-block></events>
 </c2eventsheet>

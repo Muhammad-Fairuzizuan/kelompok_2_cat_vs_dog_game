@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8" ?>
 <c2layout>
   <name>L_HowToPlay</name>
   <sid>10081</sid>
@@ -81,10 +81,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>640</x>
-            <y>350</y>
+            <y>360</y>
             <z>0</z>
-            <width>690</width>
-            <height>505</height>
+            <width>780</width>
+            <height>565</height>
             <depth>0</depth>
             <hotspotX>0.5</hotspotX>
             <hotspotY>0.5</hotspotY>
@@ -96,7 +96,7 @@
           <properties>
             <text>How to Play</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-44,700,0</font>
+            <font>Trebuchet MS,-42,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -108,13 +108,35 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>350</x>
-            <y>125</y>
+            <y>96</y>
             <z>0</z>
             <width>580</width>
-            <height>60</height>
+            <height>66</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="StepIcons" uid="76">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Disabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>640</x>
+            <y>232</y>
+            <z>0</z>
+            <width>256</width>
+            <height>70</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
             <angle>0</angle>
             <opacity>1</opacity>
           </world>
@@ -123,7 +145,7 @@
           <properties>
             <text>1   Aim across the fence</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-28,700,0</font>
+            <font>Trebuchet MS,-24,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -135,10 +157,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>336</x>
-            <y>200</y>
+            <y>268</y>
             <z>0</z>
             <width>608</width>
-            <height>35</height>
+            <height>28</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -150,7 +172,7 @@
           <properties>
             <text>Move the mouse or use arrow keys to set the angle.</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-18,700,0</font>
+            <font>Trebuchet MS,-16,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -162,10 +184,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>320</x>
-            <y>234</y>
+            <y>294</y>
             <z>0</z>
             <width>640</width>
-            <height>32</height>
+            <height>24</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -177,7 +199,7 @@
           <properties>
             <text>2   Hold, then release</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-28,700,0</font>
+            <font>Trebuchet MS,-24,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -189,10 +211,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>336</x>
-            <y>274</y>
+            <y>324</y>
             <z>0</z>
             <width>608</width>
-            <height>35</height>
+            <height>28</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -204,7 +226,7 @@
           <properties>
             <text>Hold left click or Space to build power. Release to throw.</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-18,700,0</font>
+            <font>Trebuchet MS,-16,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -216,10 +238,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>320</x>
-            <y>308</y>
+            <y>350</y>
             <z>0</z>
             <width>640</width>
-            <height>32</height>
+            <height>24</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -231,7 +253,7 @@
           <properties>
             <text>3   Watch the wind</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-28,700,0</font>
+            <font>Trebuchet MS,-24,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -243,10 +265,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>336</x>
-            <y>348</y>
+            <y>380</y>
             <z>0</z>
             <width>608</width>
-            <height>35</height>
+            <height>28</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -256,9 +278,9 @@
         </instance>
         <instance type="Caption" uid="16">
           <properties>
-            <text>The arrow shows which way your bone will drift.</text>
+            <text>The wind icon and arrows show drift. Press Esc to pause.</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-18,700,0</font>
+            <font>Trebuchet MS,-16,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -270,10 +292,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>320</x>
-            <y>382</y>
+            <y>406</y>
             <z>0</z>
             <width>640</width>
-            <height>32</height>
+            <height>24</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -285,7 +307,7 @@
           <properties>
             <text>4   Land five hits</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-28,700,0</font>
+            <font>Trebuchet MS,-24,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -297,10 +319,10 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>336</x>
-            <y>422</y>
+            <y>436</y>
             <z>0</z>
             <width>608</width>
-            <height>35</height>
+            <height>28</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -310,9 +332,9 @@
         </instance>
         <instance type="Caption" uid="18">
           <properties>
-            <text>Each hit costs 20 HP. Take turns until one rival reaches zero.</text>
+            <text>Each hit costs 20 HP. Win 2 rounds to claim the series!</text>
             <initial-visibility>Visible</initial-visibility>
-            <font>Trebuchet MS,-18,700,0</font>
+            <font>Trebuchet MS,-16,700,0</font>
             <color>62,29,14</color>
             <horizontal-alignment>Center</horizontal-alignment>
             <vertical-alignment>Center</vertical-alignment>
@@ -324,13 +346,35 @@
           <effect-fallback>0</effect-fallback>
           <world>
             <x>320</x>
-            <y>456</y>
+            <y>462</y>
             <z>0</z>
             <width>640</width>
-            <height>32</height>
+            <height>24</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
+            <angle>0</angle>
+            <opacity>1</opacity>
+          </world>
+        </instance>
+        <instance type="ControlIcons" uid="77">
+          <properties>
+            <initial-visibility>Visible</initial-visibility>
+            <initial-animation>Default</initial-animation>
+            <initial-frame>0</initial-frame>
+            <collisions>Disabled</collisions>
+          </properties>
+          <blend-mode>0</blend-mode>
+          <effect-fallback>0</effect-fallback>
+          <world>
+            <x>640</x>
+            <y>516</y>
+            <z>0</z>
+            <width>186</width>
+            <height>62</height>
+            <depth>0</depth>
+            <hotspotX>0.5</hotspotX>
+            <hotspotY>0.5</hotspotY>
             <angle>0</angle>
             <opacity>1</opacity>
           </world>
@@ -345,11 +389,11 @@
           <blend-mode>0</blend-mode>
           <effect-fallback>0</effect-fallback>
           <world>
-            <x>507</x>
-            <y>553</y>
+            <x>495</x>
+            <y>588</y>
             <z>0</z>
-            <width>240</width>
-            <height>64</height>
+            <width>210</width>
+            <height>63</height>
             <depth>0</depth>
             <hotspotX>0.5</hotspotX>
             <hotspotY>0.5</hotspotY>
@@ -367,11 +411,11 @@
           <blend-mode>0</blend-mode>
           <effect-fallback>0</effect-fallback>
           <world>
-            <x>773</x>
-            <y>553</y>
+            <x>785</x>
+            <y>588</y>
             <z>0</z>
-            <width>240</width>
-            <height>64</height>
+            <width>210</width>
+            <height>63</height>
             <depth>0</depth>
             <hotspotX>0.5</hotspotX>
             <hotspotY>0.5</hotspotY>
