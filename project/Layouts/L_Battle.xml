@@ -175,8 +175,8 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>250</x>
-                        <y>485</y>
+                        <x>295</x>
+                        <y>495</y>
                         <z>0</z>
                         <width>70</width>
                         <height>24</height>

@@ -2,6 +2,16 @@
 <c2eventsheet>
   <name>E_CharacterSelect</name>
   <events>
+    <event-block sid="40130">
+      <conditions>
+        <condition id="-2" type="System" name="On start of layout" sid="40131" />
+      </conditions>
+      <actions>
+        <action id="0" type="Caption" name="Set text" sid="40132">
+          <param id="0" name="Text">Caption.Y &lt; 200 ? (IsPvP = 1 ? &quot;Choose who goes first&quot; : &quot;Choose your character&quot;) : Caption.Text</param>
+        </action>
+      </actions>
+    </event-block>
     <event-block sid="10106">
       <conditions>
         <condition id="6" type="Mouse" name="On object clicked" sid="10103">
@@ -48,7 +58,7 @@
       </conditions>
       <actions>
         <action id="0" type="PickText" name="Set text" sid="10112">
-          <param id="0" name="Text">PlayerSide = 1 ? "Selected: Cat" : "Selected: Dog"</param>
+          <param id="0" name="Text">IsPvP = 1 ? (PlayerSide = 1 ? &quot;First turn: Cat (PvP)&quot; : &quot;First turn: Dog (PvP)&quot;) : (PlayerSide = 1 ? &quot;Selected: Cat&quot; : &quot;Selected: Dog&quot;)</param>
         </action>
       </actions>
     </event-block>
