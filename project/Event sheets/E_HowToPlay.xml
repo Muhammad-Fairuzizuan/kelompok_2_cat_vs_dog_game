@@ -11,6 +11,12 @@
           <param id="0" name="Family name">&quot;GameFont&quot;</param>
           <param id="1" name="CSS URL">&quot;gamefont.css&quot;</param>
         </action>
+        <action id="5" type="Back" name="Set frame" sid="60201">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="0" type="Caption" name="Set text" sid="60202">
+          <param id="0" name="Text">Caption.UID = 10 ? (Lang = 1 ? &quot;CARA BERMAIN&quot; : &quot;HOW TO PLAY&quot;) : (Caption.UID = 11 ? (Lang = 1 ? &quot;1. BIDIK&quot; : &quot;1. AIM&quot;) : (Caption.UID = 12 ? (Lang = 1 ? &quot;Geser layar, gerak mouse, atau Atas/Bawah untuk membidik.&quot; : &quot;Drag touch, move mouse, or Up/Down to aim.&quot;) : (Caption.UID = 13 ? (Lang = 1 ? &quot;2. ISI DAYA&quot; : &quot;2. CHARGE&quot;) : (Caption.UID = 14 ? (Lang = 1 ? &quot;Tahan Sentuh, Klik, atau Spasi, lalu lepaskan.&quot; : &quot;Hold Touch, Click, or Space, then release.&quot;) : (Caption.UID = 15 ? (Lang = 1 ? &quot;3. MENANG&quot; : &quot;3. WIN&quot;) : (Caption.UID = 16 ? (Lang = 1 ? &quot;Perhatikan angin! 5 kena = 1 ronde (Terbaik dari 3).&quot; : &quot;Watch the wind! 5 hits = 1 round (Best of 3).&quot;) : (Lang = 1 ? &quot;Sentuh, Mouse, atau Panah + Spasi   |   Esc untuk Jeda&quot; : &quot;Touch, Mouse, or Arrow Keys + Space   |   Esc to Pause&quot;)))))))</param>
+        </action>
       </actions>
     </event-block>
     <event-block sid="10086">

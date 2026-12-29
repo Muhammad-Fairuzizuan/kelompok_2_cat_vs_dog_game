@@ -11,8 +11,14 @@
           <param id="0" name="Family name">&quot;GameFont&quot;</param>
           <param id="1" name="CSS URL">&quot;gamefont.css&quot;</param>
         </action>
+        <action id="5" type="Back" name="Set frame" sid="60301">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="Start" name="Set frame" sid="60302">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
         <action id="0" type="Caption" name="Set text" sid="40132">
-          <param id="0" name="Text">Caption.Y &lt; 150 ? (IsPvP = 1 ? "WHO GOES FIRST?" : "CHOOSE YOUR FIGHTER") : Caption.Text</param>
+          <param id="0" name="Text">Caption.UID = 22 ? (Lang = 1 ? (IsPvP = 1 ? &quot;SIAPA DULUAN?&quot; : &quot;PILIH JAGOANMU&quot;) : (IsPvP = 1 ? &quot;WHO GOES FIRST?&quot; : &quot;CHOOSE YOUR FIGHTER&quot;)) : (Caption.UID = 25 ? (Lang = 1 ? &quot;KUCING&quot; : &quot;CAT&quot;) : (Caption.UID = 28 ? (Lang = 1 ? &quot;ANJING&quot; : &quot;DOG&quot;) : &quot;VS&quot;))</param>
         </action>
       </actions>
     </event-block>

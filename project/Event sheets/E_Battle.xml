@@ -20,6 +20,7 @@
 <variable constant="0" name="UpHeld" sid="10414" static="0" type="number">0</variable>
 <variable constant="0" name="DownHeld" sid="10415" static="0" type="number">0</variable>
 <variable constant="0" name="Paused" sid="10441" static="0" type="number">0</variable>
+<variable constant="0" name="PowerDir" sid="60401" static="0" type="number">1</variable>
         <comment>Opening and controls</comment>
         <event-block sid="10155">
             <conditions>
@@ -53,6 +54,10 @@
                 <action id="-9" name="Set value" sid="10152" type="System">
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="60402" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">1</param>
                 </action>
                 <action id="-9" name="Destroy" sid="10153" type="Bone" />
                 <action id="-4" name="Set layer visible" sid="10154" type="System">
@@ -105,6 +110,8 @@
             <action id="5" name="Set web font" sid="40267" type="ResultText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
             <action id="5" name="Set web font" sid="40268" type="ResultSubtitle"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
             <action id="5" name="Set web font" sid="40269" type="PauseText"><param id="0" name="Family name">&quot;GameFont&quot;</param><param id="1" name="CSS URL">&quot;gamefont.css&quot;</param></action>
+            <action id="0" name="Set text" sid="60403" type="Caption"><param id="0" name="Text">Lang = 1 ? &quot;JEDA&quot; : &quot;PAUSED&quot;</param></action>
+            <action id="0" name="Set text" sid="60404" type="PauseText"><param id="0" name="Text">Lang = 1 ? &quot;Permainan dijeda&quot; : &quot;Game paused&quot;</param></action>
             <action id="6" name="Stop" sid="40520" type="Audio"><param id="0" name="Tag">&quot;menu_bgm&quot;</param></action>
             <action id="6" name="Stop" sid="40521" type="Audio"><param id="0" name="Tag">&quot;charge&quot;</param></action>
             <action id="3" name="Set volume" sid="40525" type="Audio"><param id="0" name="Tag">&quot;battle_bgm&quot;</param><param id="1" name="dB">-14</param></action></actions>
@@ -172,13 +179,6 @@
                     <param id="0" name="Variable">Elevation</param>
                     <param id="1" name="Value">clamp(angle(0,0,max(1,Side*(Mouse.X-(640-Side*370))),max(0,520-Mouse.Y)),15,85)</param>
                 </action>
-                <action id="-3" name="Set position" sid="10158" type="Aim">
-                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
-                    <param id="1" name="Y">520-36*sin(Elevation)</param>
-                </action>
-                <action id="-8" name="Set angle" sid="10159" type="Aim">
-                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
-                </action>
                 <action id="-9" name="Set value" sid="10390" type="System">
                     <param id="0" name="Variable">LastMX</param>
                     <param id="1" name="Value">Mouse.X</param>
@@ -211,16 +211,13 @@
                     <param id="0" name="Variable">Elevation</param>
                     <param id="1" name="Value">clamp(angle(0,0,max(1,Side*(Touch.X-(640-Side*370))),max(0,520-Touch.Y)),15,85)</param>
                 </action>
-                <action id="-3" name="Set position" sid="40402" type="Aim">
-                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
-                    <param id="1" name="Y">520-36*sin(Elevation)</param>
-                </action>
-                <action id="-8" name="Set angle" sid="40403" type="Aim">
-                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
-                </action>
                 <action id="-9" name="Set value" sid="10163" type="System">
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="60405" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">1</param>
                 </action>
                 <action id="-9" name="Set value" sid="10164" type="System">
                     <param id="0" name="Variable">Phase</param>
@@ -228,8 +225,8 @@
                 </action>
                 <action id="0" name="Play" sid="40526" type="Audio">
                     <param id="0" name="Audio file">Charge</param>
-                    <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">-12</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">-14</param>
                     <param id="1" name="Tag (optional)">&quot;charge&quot;</param>
                 </action>
             </actions>
@@ -256,13 +253,6 @@
                     <param id="0" name="Variable">Elevation</param>
                     <param id="1" name="Value">clamp(angle(0,0,max(1,Side*(Touch.X-(640-Side*370))),max(0,520-Touch.Y)),15,85)</param>
                 </action>
-                <action id="-3" name="Set position" sid="40416" type="Aim">
-                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
-                    <param id="1" name="Y">520-36*sin(Elevation)</param>
-                </action>
-                <action id="-8" name="Set angle" sid="40417" type="Aim">
-                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
-                </action>
             </actions>
         </event-block>
         <event-block sid="10168">
@@ -276,7 +266,15 @@
             <actions>
                 <action id="-9" name="Set value" sid="10167" type="System">
                     <param id="0" name="Variable">ShotPower</param>
-                    <param id="1" name="Value">min(100,ShotPower+65*dt)</param>
+                    <param id="1" name="Value">clamp(ShotPower+PowerDir*65*dt,0,100)</param>
+                </action>
+                <action id="-9" name="Set value" sid="60412" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">ShotPower &gt;= 100 ? -1 : (ShotPower &lt;= 0 ? 1 : PowerDir)</param>
+                </action>
+                <action id="3" name="Set volume" sid="60409" type="Audio">
+                    <param id="0" name="Tag">&quot;charge&quot;</param>
+                    <param id="1" name="dB">lerp(-20,-10,ShotPower/100)</param>
                 </action>
             </actions>
         </event-block>
@@ -892,7 +890,7 @@
                     <param id="1" name="Value">DogHP &gt; 0 ? DogWins + 1 : DogWins</param>
                 </action>
 <action id="0" name="Set text" sid="10283" type="ResultText">
-                    <param id="0" name="Text">(CatWins = 2 ? (DogWins &lt; 2 ? "Cat wins the series!" : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat"))) : (DogWins = 2 ? (CatWins &lt; 2 ? "Dog wins the series!" : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat"))) : (IsPvP = 1 ? (CatHP &gt; 0 ? "Cat wins!" : "Dog wins!") : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? "Victory!" : "Defeat")))) &amp; newline &amp; ("Cat " &amp; CatWins &amp; " : " &amp; DogWins &amp; " Dog")</param>
+                    <param id="0" name="Text">(CatWins = 2 ? (DogWins &lt; 2 ? (Lang = 1 ? &quot;Kucing menang seri!&quot; : &quot;Cat wins the series!&quot;) : (IsPvP = 1 ? (CatHP &gt; 0 ? (Lang = 1 ? &quot;Kucing menang!&quot; : &quot;Cat wins!&quot;) : (Lang = 1 ? &quot;Anjing menang!&quot; : &quot;Dog wins!&quot;)) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? (Lang = 1 ? &quot;Menang!&quot; : &quot;Victory!&quot;) : (Lang = 1 ? &quot;Kalah&quot; : &quot;Defeat&quot;)))) : (DogWins = 2 ? (CatWins &lt; 2 ? (Lang = 1 ? &quot;Anjing menang seri!&quot; : &quot;Dog wins the series!&quot;) : (IsPvP = 1 ? (CatHP &gt; 0 ? (Lang = 1 ? &quot;Kucing menang!&quot; : &quot;Cat wins!&quot;) : (Lang = 1 ? &quot;Anjing menang!&quot; : &quot;Dog wins!&quot;)) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? (Lang = 1 ? &quot;Menang!&quot; : &quot;Victory!&quot;) : (Lang = 1 ? &quot;Kalah&quot; : &quot;Defeat&quot;)))) : (IsPvP = 1 ? (CatHP &gt; 0 ? (Lang = 1 ? &quot;Kucing menang!&quot; : &quot;Cat wins!&quot;) : (Lang = 1 ? &quot;Anjing menang!&quot; : &quot;Dog wins!&quot;)) : ((PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? (Lang = 1 ? &quot;Menang!&quot; : &quot;Victory!&quot;) : (Lang = 1 ? &quot;Kalah&quot; : &quot;Defeat&quot;))))) &amp; newline &amp; ((Lang = 1 ? &quot;Kucing &quot; : &quot;Cat &quot;) &amp; CatWins &amp; &quot; : &quot; &amp; DogWins &amp; (Lang = 1 ? &quot; Anjing&quot; : &quot; Dog&quot;))</param>
                 </action>
                 <action id="-4" name="Set layer visible" sid="10284" type="System">
                     <param id="0" name="Layer">"Overlay"</param>
@@ -908,7 +906,7 @@
                     <param id="4" name="Volume">-7</param>
                     <param id="2" name="Tag (optional)">""</param>
                 </action>
-            <action id="0" name="Set text" sid="50016" type="ResultSubtitle"><param id="0" name="Text">max(CatWins,DogWins)&gt;=2 ? "Start a new series?" : "Ready for the next round?"</param></action>
+            <action id="0" name="Set text" sid="50016" type="ResultSubtitle"><param id="0" name="Text">max(CatWins,DogWins)&gt;=2 ? (Lang = 1 ? &quot;Mulai seri baru?&quot; : &quot;Start a new series?&quot;) : (Lang = 1 ? &quot;Siap untuk ronde berikutnya?&quot; : &quot;Ready for the next round?&quot;)</param></action>
             <action id="-16" name="Set opacity" sid="40225" type="Trophy"><param id="0" name="Opacity">IsPvP = 1 | (PlayerSide = 1 ? CatHP : DogHP) &gt; 0 ? 100 : 0</param></action></actions>
         </event-block>
         <event-block sid="10299">
@@ -1020,16 +1018,16 @@
             </conditions>
             <actions>
                 <action id="0" name="Set text" sid="10309" type="CatText">
-                    <param id="0" name="Text">"Cat  " &amp; CatHP</param>
+                    <param id="0" name="Text">(Lang = 1 ? &quot;Kucing  &quot; : &quot;Cat  &quot;) &amp; CatHP</param>
                 </action>
                 <action id="0" name="Set text" sid="10310" type="DogText">
-                    <param id="0" name="Text">"Dog  " &amp; DogHP</param>
+                    <param id="0" name="Text">(Lang = 1 ? &quot;Anjing  &quot; : &quot;Dog  &quot;) &amp; DogHP</param>
                 </action>
                 <action id="0" name="Set text" sid="10311" type="WindText">
-                    <param id="0" name="Text">WindForce = 0 ? "Calm" : (WindForce &lt; 0 ? (abs(WindForce)&gt;=72 ? "&lt;&lt;&lt; " : (abs(WindForce)&gt;=48 ? "&lt;&lt; " : "&lt; ")) &amp; abs(WindForce) : WindForce &amp; (WindForce&gt;=72 ? " &gt;&gt;&gt;" : (WindForce&gt;=48 ? " &gt;&gt;" : " &gt;")))</param>
+                    <param id="0" name="Text">WindForce = 0 ? (Lang = 1 ? &quot;Tenang&quot; : &quot;Calm&quot;) : (WindForce &lt; 0 ? (abs(WindForce)&gt;=72 ? &quot;&lt;&lt;&lt; &quot; : (abs(WindForce)&gt;=48 ? &quot;&lt;&lt; &quot; : &quot;&lt; &quot;)) &amp; abs(WindForce) : WindForce &amp; (WindForce&gt;=72 ? &quot; &gt;&gt;&gt;&quot; : (WindForce&gt;=48 ? &quot; &gt;&gt;&quot; : &quot; &gt;&quot;)))</param>
                 </action>
                 <action id="0" name="Set text" sid="10312" type="TurnText">
-                    <param id="0" name="Text">Phase = 6 ? ("MATCH OVER  •  " &amp; CatWins &amp; "-" &amp; DogWins) : (Side = 1 ? ("&lt;&lt; " &amp; (IsPvP = 1 ? "CAT TURN" : (PlayerSide = 1 ? "YOUR TURN" : "RIVAL TURN")) &amp; "  •  " &amp; CatWins &amp; "-" &amp; DogWins) : (CatWins &amp; "-" &amp; DogWins &amp; "  •  " &amp; (IsPvP = 1 ? "DOG TURN" : (PlayerSide = -1 ? "YOUR TURN" : "RIVAL TURN")) &amp; " &gt;&gt;"))</param>
+                    <param id="0" name="Text">Phase = 6 ? ((Lang = 1 ? &quot;SELESAI  •  &quot; : &quot;MATCH OVER  •  &quot;) &amp; CatWins &amp; &quot;-&quot; &amp; DogWins) : (Side = 1 ? (&quot;&lt;&lt; &quot; &amp; (IsPvP = 1 ? (Lang = 1 ? &quot;GILIRAN KUCING&quot; : &quot;CAT TURN&quot;) : (PlayerSide = 1 ? (Lang = 1 ? &quot;GILIRANMU&quot; : &quot;YOUR TURN&quot;) : (Lang = 1 ? &quot;GILIRAN LAWAN&quot; : &quot;RIVAL TURN&quot;))) &amp; &quot;  •  &quot; &amp; CatWins &amp; &quot;-&quot; &amp; DogWins) : (CatWins &amp; &quot;-&quot; &amp; DogWins &amp; &quot;  •  &quot; &amp; (IsPvP = 1 ? (Lang = 1 ? &quot;GILIRAN ANJING&quot; : &quot;DOG TURN&quot;) : (PlayerSide = -1 ? (Lang = 1 ? &quot;GILIRANMU&quot; : &quot;YOUR TURN&quot;) : (Lang = 1 ? &quot;GILIRAN LAWAN&quot; : &quot;RIVAL TURN&quot;))) &amp; &quot; &gt;&gt;&quot;))</param>
                 </action>
                 <action id="0" name="Set text" sid="10313" type="AngleText">
                     <param id="0" name="Text">round(Elevation) &amp; "°"</param>
@@ -1059,7 +1057,7 @@
                     <param id="0" name="Opacity">HudPlate.UID = 39 ? (Side = 1 | Phase = 6 ? 100 : 72) : (HudPlate.UID = 43 ? (Side = -1 | Phase = 6 ? 100 : 72) : 100)</param>
                 </action>
                 <action id="-5" name="Set width" sid="40305" type="HudPlate">
-                    <param id="0" name="Width">HudPlate.UID = 39 ? (Side = 1 ? 272 : 254) : (HudPlate.UID = 43 ? (Side = -1 ? 272 : 254) : (HudPlate.UID = 47 ? 316 : (HudPlate.UID = 96 ? 154 : 346)))</param>
+                    <param id="0" name="Width">HudPlate.UID = 39 ? (Side = 1 ? 272 : 254) : (HudPlate.UID = 43 ? (Side = -1 ? 272 : 254) : (HudPlate.UID = 47 ? 344 : (HudPlate.UID = 96 ? 154 : 346)))</param>
                 </action>
                 <action id="-6" name="Set height" sid="40306" type="HudPlate">
                     <param id="0" name="Height">HudPlate.UID = 39 ? (Side = 1 ? 82 : 74) : (HudPlate.UID = 43 ? (Side = -1 ? 82 : 74) : (HudPlate.UID = 47 ? 84 : 54))</param>
@@ -1091,34 +1089,34 @@
                 <action id="5" name="Set frame" sid="40315" type="PauseBtn">
                     <param id="0" name="Frame number">PauseBtn.UID = 61 ? Paused : 1</param>
                 </action>
-            </actions>
-        </event-block>
-        <event-block sid="10321">
-            <conditions>
-                <condition id="-8" name="Compare two values" sid="10319" type="System">
-                    <param id="0" name="First value">Phase</param>
-                    <param id="1" name="Comparison">5</param>
-                    <param id="2" name="Second value">2</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="-3" name="Set position" sid="10320" type="Aim">
-                    <param id="0" name="X">-400</param>
-                    <param id="1" name="Y">-400</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="10357">
-            <conditions>
-                <condition id="-1" name="Every tick" sid="10354" type="System" />
-            </conditions>
-            <actions>
                 <action id="-5" name="Set width" sid="10355" type="Again"><param id="0" name="Width">Again.UID = 59 ? 132 : 114</param></action>
                 <action id="-6" name="Set height" sid="40316" type="Again"><param id="0" name="Height">Again.UID = 59 ? 83 : 72</param></action>
                 <action id="-5" name="Set width" sid="10356" type="Home"><param id="0" name="Width">Home.UID = 60 ? 132 : 114</param></action>
                 <action id="-6" name="Set height" sid="40317" type="Home"><param id="0" name="Height">Home.UID = 60 ? 82 : 72</param></action>
                 <action id="-5" name="Set width" sid="40318" type="PauseBtn"><param id="0" name="Width">PauseBtn.UID = 61 ? 52 : 72</param></action>
                 <action id="-6" name="Set height" sid="40319" type="PauseBtn"><param id="0" name="Height">PauseBtn.UID = 61 ? 52 : 72</param></action>
+                <action id="-3" name="Set position" sid="10402" type="Aim">
+                    <param id="0" name="X">Phase = 0 ? 640-Side*370+Side*36*cos(Elevation) : -400</param>
+                    <param id="1" name="Y">Phase = 0 ? 520-36*sin(Elevation) : -400</param>
+                </action>
+                <action id="-8" name="Set angle" sid="10403" type="Aim">
+                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
+                </action>
+                <action id="-5" name="Set width" sid="50005" type="Aim"><param id="0" name="Width">56</param></action>
+                <action id="-6" name="Set height" sid="40224" type="Aim"><param id="0" name="Height">43</param></action>
+                <action id="-3" name="Set position" sid="60422" type="AimDot">
+                    <param id="0" name="X">Phase = 1 ? 640-Side*370+Side*lerp(150,950,ShotPower/100)*cos(Elevation)*(0.05+(AimDot.Idx-1)*0.042) : -400</param>
+                    <param id="1" name="Y">Phase = 1 ? 520-lerp(150,950,ShotPower/100)*sin(Elevation)*(0.05+(AimDot.Idx-1)*0.042)+325*((0.05+(AimDot.Idx-1)*0.042)^2) : -400</param>
+                </action>
+                <action id="-5" name="Set width" sid="60423" type="AimDot">
+                    <param id="0" name="Width">lerp(17,9,(AimDot.Idx-1)/6)</param>
+                </action>
+                <action id="-6" name="Set height" sid="60424" type="AimDot">
+                    <param id="0" name="Height">lerp(17,9,(AimDot.Idx-1)/6)</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="60425" type="AimDot">
+                    <param id="0" name="Opacity">Phase = 1 ? lerp(95,12,(AimDot.Idx-1)/6) : 0</param>
+                </action>
             </actions>
         </event-block>
         <event-block sid="10360">
@@ -1169,40 +1167,10 @@
                 <action id="5" name="Set frame" sid="40027" type="Cat">
                     <param id="0" name="Frame number">(Side=1 ? (Phase=1 ? 3 : (Phase=4 ? (Bone.Lifetime&lt;0.12 ? 4 : (Bone.Lifetime&lt;0.34 ? 5 : (Bone.Lifetime&lt;0.65 ? 6 : (floor(time*10)%35=32 ? 2 : floor(time*2)%2)))) : (floor(time*10)%35=32 ? 2 : floor(time*2)%2))) : (HitFlag=1 ? (ClockLeft&gt;0.32 ? 8 : 9) : (NearAt&gt;=0 ? (time-NearAt&lt;0.12 ? 11 : 12) : (floor(time*10)%35=32 ? 2 : floor(time*2)%2))))</param>
                 </action>
-            </actions>
-        </event-block>
-        <event-block sid="40028">
-            <conditions>
-                <condition id="-8" name="Compare two values" sid="40029" type="System">
-                    <param id="0" name="First value">Phase</param>
-                    <param id="1" name="Comparison">2</param>
-                    <param id="2" name="Second value">6</param>
-                </condition>
-            </conditions>
-            <actions>
                 <action id="5" name="Set frame" sid="40030" type="Dog">
                     <param id="0" name="Frame number">(Side=-1 ? (Phase=1 ? 3 : (Phase=4 ? (Bone.Lifetime&lt;0.12 ? 4 : (Bone.Lifetime&lt;0.34 ? 5 : (Bone.Lifetime&lt;0.65 ? 6 : (floor(time*2)%3)))) : (floor(time*2)%3))) : (HitFlag=1 ? (ClockLeft&gt;0.32 ? 8 : 9) : (NearAt&gt;=0 ? (time-NearAt&lt;0.12 ? 11 : 12) : (floor(time*2)%3))))</param>
                 </action>
             </actions>
-        </event-block>
-    <event-block sid="10400">
-            <conditions>
-                <condition id="-8" name="Compare two values" sid="10401" type="System">
-                    <param id="0" name="First value">Phase</param>
-                    <param id="1" name="Comparison">3</param>
-                    <param id="2" name="Second value">1</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="-3" name="Set position" sid="10402" type="Aim">
-                    <param id="0" name="X">640-Side*370+Side*36*cos(Elevation)</param>
-                    <param id="1" name="Y">520-36*sin(Elevation)</param>
-                </action>
-                <action id="-8" name="Set angle" sid="10403" type="Aim">
-                    <param id="0" name="Angle">Side = 1 ? -Elevation : 180+Elevation</param>
-                </action>
-            <action id="-5" name="Set width" sid="50005" type="Aim"><param id="0" name="Width">lerp(56,92,ShotPower/100)</param></action>
-            <action id="-6" name="Set height" sid="40224" type="Aim"><param id="0" name="Height">lerp(43,71,ShotPower/100)</param></action></actions>
         </event-block>
   <event-block sid="10404">
             <conditions>
@@ -1225,14 +1193,18 @@
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
                 </action>
+                <action id="-9" name="Set value" sid="60406" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">1</param>
+                </action>
                 <action id="-9" name="Set value" sid="10408" type="System">
                     <param id="0" name="Variable">Phase</param>
                     <param id="1" name="Value">1</param>
                 </action>
                 <action id="0" name="Play" sid="40536" type="Audio">
                     <param id="0" name="Audio file">Charge</param>
-                    <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">-12</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">-14</param>
                     <param id="1" name="Tag (optional)">&quot;charge&quot;</param>
                 </action>
             </actions>
@@ -1401,6 +1373,10 @@
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
                 </action>
+                <action id="-9" name="Set value" sid="60407" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">1</param>
+                </action>
                 <action id="6" name="Stop" sid="40537" type="Audio">
                     <param id="0" name="Tag">&quot;charge&quot;</param>
                 </action>
@@ -1431,7 +1407,7 @@
                     <param id="0" name="Time scale">1-Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10449" type="PauseText">
-                    <param id="0" name="Text">Paused = 1 ? "Game paused" : ""</param>
+                    <param id="0" name="Text">Paused = 1 ? (Lang = 1 ? &quot;Permainan dijeda&quot; : &quot;Game paused&quot;) : &quot;&quot;</param>
                 </action>
                 <action id="0" name="Play" sid="40538" type="Audio">
                     <param id="0" name="Audio file">PauseSfx</param>
@@ -1466,6 +1442,10 @@
                     <param id="0" name="Variable">ShotPower</param>
                     <param id="1" name="Value">0</param>
                 </action>
+                <action id="-9" name="Set value" sid="60408" type="System">
+                    <param id="0" name="Variable">PowerDir</param>
+                    <param id="1" name="Value">1</param>
+                </action>
                 <action id="6" name="Stop" sid="40539" type="Audio">
                     <param id="0" name="Tag">&quot;charge&quot;</param>
                 </action>
@@ -1491,7 +1471,7 @@
                     <param id="0" name="Time scale">1-Paused</param>
                 </action>
                 <action id="0" name="Set text" sid="10464" type="PauseText">
-                    <param id="0" name="Text">Paused = 1 ? "Game paused" : ""</param>
+                    <param id="0" name="Text">Paused = 1 ? (Lang = 1 ? &quot;Permainan dijeda&quot; : &quot;Game paused&quot;) : &quot;&quot;</param>
                 </action>
                 <action id="0" name="Play" sid="40540" type="Audio">
                     <param id="0" name="Audio file">PauseSfx</param>

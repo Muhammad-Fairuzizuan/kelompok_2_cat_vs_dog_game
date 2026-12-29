@@ -315,11 +315,11 @@
           <blend-mode>0</blend-mode>
           <effect-fallback>0</effect-fallback>
           <world>
-            <x>260</x>
-            <y>352</y>
+            <x>256</x>
+            <y>350</y>
             <z>0</z>
-            <width>216</width>
-            <height>68</height>
+            <width>224</width>
+            <height>74</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -369,11 +369,11 @@
           <blend-mode>0</blend-mode>
           <effect-fallback>0</effect-fallback>
           <world>
-            <x>532</x>
-            <y>352</y>
+            <x>528</x>
+            <y>350</y>
             <z>0</z>
-            <width>216</width>
-            <height>68</height>
+            <width>224</width>
+            <height>74</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -423,11 +423,11 @@
           <blend-mode>0</blend-mode>
           <effect-fallback>0</effect-fallback>
           <world>
-            <x>804</x>
-            <y>352</y>
+            <x>800</x>
+            <y>350</y>
             <z>0</z>
-            <width>216</width>
-            <height>68</height>
+            <width>224</width>
+            <height>74</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>
             <hotspotY>0</hotspotY>
@@ -475,7 +475,7 @@
             <x>508</x>
             <y>466</y>
             <z>0</z>
-            <width>480</width>
+            <width>500</width>
             <height>42</height>
             <depth>0</depth>
             <hotspotX>0</hotspotX>

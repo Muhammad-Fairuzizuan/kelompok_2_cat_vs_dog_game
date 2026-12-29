@@ -4,6 +4,7 @@
   <events>
     <variable name="PlayerSide" type="number" constant="0" static="0" sid="10064" comment="">1</variable>
     <variable name="IsPvP" type="number" constant="0" static="0" sid="10366" comment="">0</variable>
+    <variable name="Lang" type="number" constant="0" static="0" sid="60100" comment="">1</variable>
     <event-block sid="40500">
       <conditions>
         <condition id="-2" type="System" name="On start of layout" sid="40501" />
@@ -14,6 +15,18 @@
         </action>
         <action id="6" type="Audio" name="Stop" sid="40503">
           <param id="0" name="Tag">&quot;charge&quot;</param>
+        </action>
+        <action id="5" type="Play" name="Set frame" sid="60101">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="PvP" name="Set frame" sid="60102">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="Help" name="Set frame" sid="60103">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="LangBtn" name="Set frame" sid="60104">
+          <param id="0" name="Frame number">Lang</param>
         </action>
       </actions>
       <sub-events>
@@ -70,6 +83,8 @@
         <action id="-6" type="PvP" name="Set height" sid="40231"><param id="0" name="Height">80</param></action>
         <action id="-5" type="Help" name="Set width" sid="10073"><param id="0" name="Width">216</param></action>
         <action id="-6" type="Help" name="Set height" sid="40232"><param id="0" name="Height">65</param></action>
+        <action id="-5" type="LangBtn" name="Set width" sid="60105"><param id="0" name="Width">132</param></action>
+        <action id="-6" type="LangBtn" name="Set height" sid="60106"><param id="0" name="Height">52</param></action>
         <action id="-2" type="Logo" name="Set Y" sid="40233"><param id="0" name="Y">156 + sin(time*120)*4</param></action>
         <action id="5" type="Cat" name="Set frame" sid="40234"><param id="0" name="Frame number">floor(time*10)%35=32 ? 2 : floor(time*2)%2</param></action>
         <action id="5" type="Dog" name="Set frame" sid="40235"><param id="0" name="Frame number">floor(time*2)%3</param></action>
@@ -99,5 +114,47 @@
     </event-block>
   <event-block sid="10368"><conditions><condition id="3" type="Touch" name="On touched object" sid="10369"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="0" type="Audio" name="Play" sid="40509"><param id="0" name="Audio file">Click</param><param id="2" name="Loop">0</param><param id="3" name="Volume">-7</param><param id="1" name="Tag (optional)">&quot;&quot;</param></action><action id="-9" type="System" name="Set value" sid="10370"><param id="0" name="Variable">IsPvP</param><param id="1" name="Value">1</param></action><action id="-9" type="System" name="Set value" sid="10382"><param id="0" name="Variable">CatWins</param><param id="1" name="Value">0</param></action><action id="-9" type="System" name="Set value" sid="10383"><param id="0" name="Variable">DogWins</param><param id="1" name="Value">0</param></action><action id="-2" type="System" name="Go to layout" sid="10371"><param id="0" name="Layout">L_CharacterSelect</param></action></actions></event-block>
   <event-block sid="10373"><conditions><condition id="7" type="Mouse" name="Cursor is over object" sid="10374"><param id="0" name="Object">PvP</param></condition></conditions><actions><action id="-5" type="PvP" name="Set width" sid="10375"><param id="0" name="Width">280</param></action><action id="-6" type="PvP" name="Set height" sid="40238"><param id="0" name="Height">84</param></action></actions></event-block>
+  <event-block sid="60110">
+      <conditions>
+        <condition id="7" type="Mouse" name="Cursor is over object" sid="60111">
+          <param id="0" name="Object">LangBtn</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="-5" type="LangBtn" name="Set width" sid="60112"><param id="0" name="Width">139</param></action>
+        <action id="-6" type="LangBtn" name="Set height" sid="60113"><param id="0" name="Height">55</param></action>
+      </actions>
+    </event-block>
+    <event-block sid="60120">
+      <conditions>
+        <condition id="3" type="Touch" name="On touched object" sid="60121">
+          <param id="0" name="Object">LangBtn</param>
+        </condition>
+      </conditions>
+      <actions>
+        <action id="0" type="Audio" name="Play" sid="60122">
+          <param id="0" name="Audio file">Select</param>
+          <param id="2" name="Loop">0</param>
+          <param id="3" name="Volume">-6</param>
+          <param id="1" name="Tag (optional)">&quot;&quot;</param>
+        </action>
+        <action id="-9" type="System" name="Set value" sid="60123">
+          <param id="0" name="Variable">Lang</param>
+          <param id="1" name="Value">1-Lang</param>
+        </action>
+        <action id="5" type="Play" name="Set frame" sid="60124">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="PvP" name="Set frame" sid="60125">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="Help" name="Set frame" sid="60126">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+        <action id="5" type="LangBtn" name="Set frame" sid="60127">
+          <param id="0" name="Frame number">Lang</param>
+        </action>
+      </actions>
+    </event-block>
   </events>
 </c2eventsheet>
